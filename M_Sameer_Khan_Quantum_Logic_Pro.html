@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M. Sameer Khan — Quantum Logic Pro | BS Physics 4th Sem</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:       #060810;
+  --bg2:      #0c0e1a;
+  --bg3:      #111426;
+  --acc:      #00e5ff;
+  --acc2:     #7c4dff;
+  --acc3:     #00ff88;
+  --danger:   #ff3366;
+  --warn:     #ffaa00;
+  --emerald:  #004d40;
+  --emerald-lt: #00796b;
+  --gold:     #ffd700;
+  --gold-glow: rgba(255, 215, 0, 0.4);
+  --txt:      #eef2f7;
+  --muted:    #6a728a;
+  --gb:       rgba(255,255,255,0.06);
+  --gbr:      rgba(255,255,255,0.09);
+  --gs:       0 8px 40px rgba(0,0,0,0.6);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--txt);
+  height:100vh;width:100vw;overflow:hidden;display:flex;flex-direction:column;
+  background-image:radial-gradient(ellipse at 8% 55%,rgba(0,229,255,0.035) 0%,transparent 45%),
+    radial-gradient(ellipse at 92% 15%,rgba(124,77,255,0.035) 0%,transparent 45%)}
+
+/* ═══ HEADER ═══════════════════════════════════════════════════════════════ */
+.hdr{
+  background:rgba(6,8,16,0.96);backdrop-filter:blur(30px);
+  border-bottom:1px solid rgba(255,255,255,0.06);
+  display:flex;align-items:center;padding:0 1.2rem;height:58px;gap:1rem;flex-shrink:0
+}
+.brand-wrap{display:flex;flex-direction:column;line-height:1.1;min-width:0}
+.brand-name{
+  font-size:1.05rem;font-weight:900;letter-spacing:0.3px;
+  background:linear-gradient(90deg,#00e5ff,#7c4dff,#00ff88);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  white-space:nowrap
+}
+.brand-sub{font-size:0.6rem;color:var(--muted);letter-spacing:0.5px}
+.hdr-nav{display:flex;gap:0.3rem;flex:1;justify-content:center}
+.nb{background:transparent;border:1px solid transparent;color:var(--muted);
+  font-family:inherit;font-size:0.82rem;font-weight:600;padding:0.35rem 0.85rem;
+  border-radius:7px;cursor:pointer;transition:all 0.2s;white-space:nowrap}
+.nb:hover{color:var(--txt);background:rgba(255,255,255,0.04)}
+.nb.on{color:var(--acc);border-color:rgba(0,229,255,0.28);background:rgba(0,229,255,0.06)}
+.hdr-right{display:flex;align-items:center;gap:0.5rem;flex-shrink:0}
+.pill{font-size:0.68rem;padding:0.22rem 0.65rem;border-radius:20px;font-weight:600;white-space:nowrap}
+.pill-p{color:#a07cff;background:rgba(124,77,255,0.1);border:1px solid rgba(124,77,255,0.22)}
+.pill-s{color:var(--acc);background:rgba(0,229,255,0.08);border:1px solid rgba(0,229,255,0.18)}
+.ico-btn{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.07);
+  color:var(--muted);font-size:0.82rem;padding:0.28rem 0.6rem;border-radius:7px;
+  cursor:pointer;font-family:inherit;transition:all 0.18s;white-space:nowrap}
+.ico-btn:hover{color:var(--txt);background:rgba(255,255,255,0.07)}
+
+/* ═══ WORKSPACE ═════════════════════════════════════════════════════════════ */
+.workspace{display:flex;flex:1;overflow:hidden;padding:0.7rem;gap:0.7rem}
+.panel{background:rgba(12,14,26,0.8);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.07);border-radius:13px;box-shadow:var(--gs)}
+
+/* ═══ LEFT SIDEBAR ══════════════════════════════════════════════════════════ */
+.lsb{width:192px;padding:0.85rem;display:flex;flex-direction:column;gap:0.75rem;
+  overflow-y:auto;flex-shrink:0}
+.lsb::-webkit-scrollbar{width:3px}
+.lsb::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:3px}
+.lsb-title{font-size:0.65rem;color:var(--muted);text-transform:uppercase;letter-spacing:1.8px;font-weight:700}
+.sec-lbl{font-size:0.62rem;color:rgba(106,114,138,0.6);text-transform:uppercase;
+  letter-spacing:1px;margin-bottom:0.3rem;margin-top:0.1rem}
+.draggable{
+  background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.06);
+  padding:0.46rem 0.7rem;border-radius:7px;margin-bottom:0.22rem;
+  cursor:grab;transition:all 0.16s;font-size:0.83rem;
+  display:flex;align-items:center;gap:0.45rem;user-select:none;
+}
+.draggable:hover{background:rgba(0,229,255,0.07);border-color:rgba(0,229,255,0.3);
+  transform:translateX(3px);color:var(--acc)}
+.draggable:active{cursor:grabbing}
+.gico{width:19px;height:19px;display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;border-radius:4px;font-weight:700;flex-shrink:0;
+  background:rgba(0,229,255,0.09);color:var(--acc)}
+.gico.clk{background:rgba(0,255,136,0.1);color:var(--acc3)}
+.gico.tpl{background:rgba(255,170,0,0.1);color:var(--warn)}
+
+/* CLOCK SPEED SLIDER */
+.clk-ctrl{margin-top:0.2rem;padding:0.5rem 0.7rem;background:rgba(0,255,136,0.04);
+  border:1px solid rgba(0,255,136,0.12);border-radius:7px}
+.clk-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem}
+.clk-lbl{font-size:0.68rem;color:var(--acc3)}
+.clk-val{font-size:0.72rem;font-weight:700;color:var(--acc3)}
+input[type=range]{width:100%;height:4px;appearance:none;background:rgba(0,255,136,0.2);
+  border-radius:2px;outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:12px;height:12px;
+  border-radius:50%;background:var(--acc3);cursor:pointer}
+
+/* TEMPLATES */
+.tpl-btn{width:100%;text-align:left;background:rgba(255,170,0,0.04);
+  border:1px solid rgba(255,170,0,0.12);color:var(--warn);
+  font-family:inherit;font-size:0.8rem;padding:0.42rem 0.65rem;border-radius:7px;
+  cursor:pointer;margin-bottom:0.22rem;transition:all 0.16s}
+.tpl-btn:hover{background:rgba(255,170,0,0.09);border-color:rgba(255,170,0,0.28)}
+
+/* ── IC CHIP SIDEBAR ITEMS ───────────────────────────────────────── */
+.ic-draggable{
+  background:rgba(30,30,48,0.7);border:1px solid rgba(180,180,200,0.18);
+  padding:0.46rem 0.7rem;border-radius:7px;margin-bottom:0.22rem;
+  cursor:grab;transition:all 0.16s;font-size:0.78rem;
+  display:flex;align-items:center;gap:0.45rem;user-select:none;
+  position:relative;
+}
+.ic-draggable:hover{background:rgba(180,180,200,0.08);border-color:rgba(180,180,200,0.4);
+  transform:translateX(3px);color:#e0e0e0}
+.ic-draggable:active{cursor:grabbing}
+.ic-ico{width:22px;height:22px;display:flex;align-items:center;justify-content:center;
+  font-size:0.55rem;border-radius:3px;font-weight:800;flex-shrink:0;
+  background:rgba(20,20,30,0.9);color:#ccc;border:1px solid rgba(255,255,255,0.15);
+  letter-spacing:-0.5px;line-height:1.1;text-align:center;padding:1px}
+.ic-series{font-size:0.6rem;color:rgba(160,160,180,0.7);margin-left:auto;flex-shrink:0}
+
+/* ── QUICK-BUILD BUTTONS ─────────────────────────────────────────── */
+.qb-btn{width:100%;text-align:left;
+  background:linear-gradient(135deg,rgba(0,229,255,0.05),rgba(124,77,255,0.05));
+  border:1px solid rgba(0,229,255,0.2);color:var(--acc);
+  font-family:inherit;font-size:0.78rem;padding:0.44rem 0.7rem;border-radius:7px;
+  cursor:pointer;margin-bottom:0.22rem;transition:all 0.18s;display:flex;align-items:center;gap:0.4rem}
+.qb-btn:hover{background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(124,77,255,0.1));
+  border-color:rgba(0,229,255,0.45);transform:translateX(2px);box-shadow:0 0 14px rgba(0,229,255,0.12)}
+.qb-btn .qb-badge{font-size:0.56rem;background:rgba(0,229,255,0.12);border:1px solid rgba(0,229,255,0.25);
+  color:var(--acc);border-radius:4px;padding:0.08rem 0.35rem;margin-left:auto;white-space:nowrap;flex-shrink:0}
+
+/* ── VCC / GND SIDEBAR ITEMS ─────────────────────────────────────── */
+.pwr-draggable{
+  background:rgba(255,50,50,0.04);border:1px solid rgba(255,80,80,0.18);
+  padding:0.46rem 0.7rem;border-radius:7px;margin-bottom:0.22rem;
+  cursor:grab;transition:all 0.16s;font-size:0.83rem;
+  display:flex;align-items:center;gap:0.45rem;user-select:none;
+}
+.pwr-draggable.gnd{background:rgba(100,180,100,0.04);border-color:rgba(100,220,100,0.18);}
+.pwr-draggable:hover{background:rgba(255,80,80,0.09);border-color:rgba(255,80,80,0.38);transform:translateX(3px)}
+.pwr-draggable.gnd:hover{background:rgba(100,220,100,0.09);border-color:rgba(100,220,100,0.38);}
+.pwr-ico{width:19px;height:19px;display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;border-radius:4px;font-weight:800;flex-shrink:0;}
+.pwr-ico.vcc{background:rgba(255,60,60,0.15);color:#ff6060;}
+.pwr-ico.gnd{background:rgba(80,200,80,0.15);color:#50c850;}
+
+/* ═══ CANVAS AREA ═══════════════════════════════════════════════════════════ */
+.canvas-wrap{flex:1;position:relative;border-radius:13px;overflow:hidden;
+  background:rgba(0,0,0,0.28);border:1px solid rgba(255,255,255,0.06)}
+#cv{width:100%;height:100%;display:block;cursor:crosshair}
+/* Selection box */
+#sel-box{position:absolute;border:1.5px dashed rgba(0,229,255,0.6);
+  background:rgba(0,229,255,0.04);pointer-events:none;display:none;border-radius:2px}
+
+/* BOTTOM BAR */
+.btm-bar{
+  position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  display:flex;gap:0.28rem;background:rgba(6,8,16,0.92);backdrop-filter:blur(16px);
+  padding:0.32rem 0.65rem;border-radius:28px;border:1px solid rgba(255,255,255,0.07);
+  white-space:nowrap;z-index:10
+}
+.cb{background:transparent;border:none;color:var(--muted);font-family:inherit;
+  font-size:0.76rem;cursor:pointer;padding:0.28rem 0.62rem;border-radius:18px;
+  transition:all 0.16s;white-space:nowrap}
+.cb:hover{background:rgba(255,255,255,0.07);color:var(--txt)}
+.cb.red:hover{background:rgba(255,51,102,0.13);color:var(--danger)}
+.cb.sep{border-left:1px solid rgba(255,255,255,0.07);margin-left:0.15rem;padding-left:0.75rem}
+.cb.active-btn{color:var(--acc);background:rgba(0,229,255,0.08)}
+
+/* TOAST */
+#toast{position:absolute;top:12px;left:50%;transform:translateX(-50%);
+  background:rgba(6,8,16,0.97);border:1px solid rgba(255,255,255,0.08);
+  border-radius:9px;padding:0.42rem 1rem;font-size:0.8rem;color:var(--txt);
+  pointer-events:none;opacity:0;transition:opacity 0.25s;white-space:nowrap;z-index:200}
+#toast.on{opacity:1}
+
+/* ZOOM LABEL AND CONTROLS */
+#zoom-ctrls { display: flex; position: absolute; bottom: 58px; right: 14px; flex-direction:column; gap:0.3rem; align-items:center;}
+.zbtn {background:rgba(6,8,16,0.85);color:var(--txt);border:1px solid rgba(255,255,255,0.12);border-radius:6px;width:32px;height:32px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-weight:bold;font-size:1.3rem;user-select:none;transition:all 0.15s;}
+.zbtn:hover {background:rgba(255,255,255,0.1);color:var(--acc);}
+#zoom-lbl{font-size:0.7rem;color:var(--muted);background:rgba(6,8,16,0.8);padding:0.2rem 0.5rem;border-radius:5px;border:1px solid rgba(255,255,255,0.06); text-align:center;}
+
+/* PULSING NODE */
+@keyframes nodePulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,229,255,0.4); }
+  70% { transform: scale(1.2); box-shadow: 0 0 0 8px rgba(0,229,255,0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(0,229,255,0); }
+}
+.node-hover { animation: nodePulse 1.5s infinite; }
+
+/* ── IC PIN LABELS ──────────────────────────────────────────────── */
+.pin-tip {
+  position: absolute; background: var(--bg3); border: 1px solid var(--acc);
+  color: var(--txt); padding: 2px 6px; border-radius: 4px; font-size: 10px;
+  pointer-events: none; z-index: 1000; white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* SHORTCUT HINT */
+#shortcut-hint{position:absolute;top:12px;right:12px;font-size:0.68rem;color:var(--muted);
+  background:rgba(6,8,16,0.75);padding:0.35rem 0.65rem;border-radius:7px;
+  border:1px solid rgba(255,255,255,0.05);line-height:1.7}
+
+/* ═══ RIGHT SIDEBAR ═════════════════════════════════════════════════════════ */
+.rsb{width:262px;padding:1rem;display:flex;flex-direction:column;overflow-y:auto;flex-shrink:0;gap:0}
+.rsb::-webkit-scrollbar{width:3px}
+.rsb::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.07);border-radius:3px}
+.ctx-view{display:none;flex-direction:column;gap:0.65rem}
+.ctx-view.on{display:flex}
+.sec-title{font-size:0.62rem;color:var(--muted);text-transform:uppercase;
+  letter-spacing:1.8px;font-weight:700;margin-bottom:0.1rem}
+.card{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);
+  padding:0.8rem;border-radius:9px;font-size:0.81rem;color:var(--muted);line-height:1.55}
+.card b{color:var(--txt)}
+
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.4rem}
+.sbox{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);
+  border-radius:7px;padding:0.4rem;text-align:center}
+.sv{font-size:1.15rem;font-weight:800;color:var(--acc);line-height:1}
+.sl{font-size:0.56rem;color:var(--muted);text-transform:uppercase;letter-spacing:0.5px;margin-top:0.15rem}
+
+/* LIVE TRUTH TABLE */
+.tt{width:100%;border-collapse:collapse;font-size:0.77rem}
+.tt th{color:var(--acc);background:rgba(0,229,255,0.05);padding:3px 5px;
+  border:1px solid rgba(255,255,255,0.06);text-align:center}
+.tt td{padding:3px 5px;border:1px solid rgba(255,255,255,0.04);text-align:center;color:var(--muted)}
+.tt tr.ar td{background:rgba(0,229,255,0.07)}
+.tv1{color:var(--acc);font-weight:700}
+.tv0{color:var(--danger)}
+
+/* GATE INFO */
+.ginfo{background:rgba(124,77,255,0.05);border:1px solid rgba(124,77,255,0.13);
+  border-radius:9px;padding:0.7rem;font-size:0.79rem;color:var(--muted);display:none;line-height:1.45}
+.ginfo.on{display:block}
+.ginfo h4{color:#a07cff;margin-bottom:0.22rem;font-size:0.86rem}
+
+/* BOOL EXPR */
+.bexpr{background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.05);
+  padding:0.6rem;border-radius:9px;font-size:0.92rem;font-weight:700;color:var(--acc);
+  text-align:center;min-height:2.2rem;display:flex;align-items:center;justify-content:center}
+
+/* OSCILLOSCOPE */
+.osc-wrap{background:rgba(0,0,0,0.4);border:1px solid rgba(0,229,255,0.12);
+  border-radius:9px;padding:0.5rem;position:relative;overflow:hidden}
+.osc-title{font-size:0.62rem;color:var(--acc);text-transform:uppercase;
+  letter-spacing:1.5px;margin-bottom:0.35rem}
+#osc-canvas{width:100%;height:70px;display:block;border-radius:5px}
+
+/* COMPLEXITY */
+.cmplx-row{display:flex;justify-content:space-between;padding:0.22rem 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.78rem}
+.cmplx-row:last-child{border:none}
+.cmplx-lbl{color:var(--muted)}
+.cmplx-val{color:var(--acc);font-weight:700}
+
+/* EXAM */
+.enav{display:flex;flex-wrap:wrap;gap:0.3rem}
+.enb{padding:0.24rem 0.5rem;border-radius:5px;border:1px solid rgba(255,255,255,0.07);
+  background:rgba(255,255,255,0.02);color:var(--muted);
+  font-family:inherit;font-size:0.72rem;cursor:pointer;transition:all 0.16s}
+.enb:hover{border-color:rgba(0,229,255,0.28);color:var(--acc)}
+.enb.cur{border-color:rgba(0,229,255,0.38);color:var(--acc);background:rgba(0,229,255,0.06)}
+.enb.sol{background:rgba(0,229,255,0.09);border-color:rgba(0,229,255,0.4);color:var(--acc)}
+.dbadge{display:inline-block;padding:0.12rem 0.45rem;border-radius:4px;
+  font-size:0.66rem;font-weight:700;margin-top:0.3rem}
+.d-beg{background:rgba(0,229,255,0.1);color:var(--acc)}
+.d-int{background:rgba(255,170,0,0.12);color:var(--warn)}
+.d-adv{background:rgba(255,51,102,0.12);color:var(--danger)}
+.abtn{width:100%;padding:0.68rem;border-radius:7px;border:none;
+  background:linear-gradient(135deg,rgba(0,229,255,0.88),rgba(124,77,255,0.88));
+  font-family:inherit;font-weight:700;font-size:0.87rem;cursor:pointer;color:#06080f;transition:opacity 0.16s}
+.abtn:hover{opacity:0.85}
+.abtn.sec{background:rgba(255,255,255,0.04);color:var(--muted);
+  border:1px solid rgba(255,255,255,0.07)}
+.abtn.sec:hover{color:var(--txt);background:rgba(255,255,255,0.08)}
+.fb{font-size:0.84rem;text-align:center;font-weight:600;min-height:1.3em}
+.fb.ok{color:var(--acc3)}
+.fb.err{color:var(--danger)}
+.hbox{background:rgba(0,229,255,0.03);border:1px solid rgba(0,229,255,0.1);
+  border-radius:7px;padding:0.55rem;font-size:0.77rem;color:var(--muted);display:none;line-height:1.45}
+.hbox.on{display:block}
+.sbar-wrap .sbar-top{font-size:0.7rem;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:0.25rem}
+.sbar-bg{height:6px;background:rgba(255,255,255,0.06);border-radius:99px;overflow:hidden}
+.sbar-fill{height:100%;border-radius:99px;width:0%;transition:width 0.5s cubic-bezier(.4,0,.2,1)}
+.prog-dots{display:flex;gap:0.32rem;flex-wrap:wrap;margin-top:0.4rem}
+.pdot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,0.07);
+  border:1px solid rgba(255,255,255,0.1);transition:all 0.28s;cursor:pointer}
+.pdot.sol{background:var(--acc);border-color:var(--acc);box-shadow:0 0 5px var(--acc)}
+
+/* ═══ MODALS ═════════════════════════════════════════════════════════════════ */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.78);display:flex;
+  align-items:center;justify-content:center;z-index:1000;
+  opacity:0;pointer-events:none;transition:opacity 0.22s}
+.modal-bg.on{opacity:1;pointer-events:all}
+.mbox{background:#0b0d1a;border:1px solid rgba(255,255,255,0.08);
+  border-radius:15px;padding:1.6rem;width:480px;max-width:93vw;max-height:88vh;overflow-y:auto}
+.mbox::-webkit-scrollbar{width:3px}
+.mbox::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:3px}
+.mbox h2{font-size:1rem;color:var(--acc);margin-bottom:0.85rem}
+.mrow{display:flex;align-items:baseline;gap:0.5rem;margin-bottom:0.38rem}
+.mg{font-weight:700;color:var(--acc);font-size:0.85rem;min-width:48px}
+.ms{color:#a07cff;font-size:0.8rem;min-width:86px}
+.md{color:var(--muted);font-size:0.8rem}
+.mtip{margin-top:0.8rem;font-size:0.75rem;color:rgba(106,114,138,0.65);line-height:1.55}
+.mcl{margin-top:1rem;width:100%;padding:0.6rem;border-radius:7px;border:none;
+  background:rgba(255,255,255,0.05);color:var(--txt);font-family:inherit;
+  font-weight:600;cursor:pointer;font-size:0.86rem}
+.mcl:hover{background:rgba(255,255,255,0.09)}
+/* Shortcut table */
+.ktbl{width:100%;border-collapse:collapse;font-size:0.8rem;margin-top:0.5rem}
+.ktbl td{padding:0.32rem 0.5rem;border-bottom:1px solid rgba(255,255,255,0.04)}
+.ktbl td:first-child{color:var(--acc);font-weight:700;white-space:nowrap;padding-right:1rem}
+.ktbl td:last-child{color:var(--muted)}
+/* Export/Import area */
+.code-area{width:100%;background:rgba(0,0,0,0.4);border:1px solid rgba(255,255,255,0.08);
+  border-radius:7px;padding:0.6rem;font-family:monospace;font-size:0.72rem;
+  color:var(--acc);resize:vertical;min-height:90px;outline:none;color-scheme:dark}
+
+/* LIGHT THEME */
+body.light{
+  --bg:#f0f2f8;--bg2:#e4e7f0;--bg3:#d8dbe8;
+  --txt:#1a1d2e;--muted:#555b78;
+  --gb:rgba(0,0,0,0.06);--gbr:rgba(0,0,0,0.09);
+  --gs:0 4px 20px rgba(0,0,0,0.1)
+}
+body.light .hdr{background:rgba(240,242,248,0.97)}
+body.light .panel{background:rgba(255,255,255,0.75)}
+body.light .btm-bar{background:rgba(230,232,242,0.94)}
+body.light .mbox{background:#f5f7ff}
+body.light .code-area{background:rgba(0,0,0,0.06);color:#0066cc}
+
+/* CONFETTI */
+.cpc{position:fixed;width:7px;height:7px;border-radius:2px;pointer-events:none;z-index:9998;
+  animation:cfall 1.7s ease-out forwards}
+@keyframes cfall{0%{transform:translateY(-12px) rotate(0deg);opacity:1}
+  100%{transform:translateY(100vh) rotate(820deg);opacity:0}}
+/* ERROR */
+#errov{position:fixed;top:0;left:0;width:100%;z-index:9999;background:#ff3366;
+  color:#fff;padding:7px;text-align:center;display:none;font-weight:700;font-size:0.8rem}
+/* SIGNAL PARTICLES (CSS animation via JS inline styles) */
+@keyframes pflow{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(0)}}
+
+/* MOBILE RESPONSIVENESS */
+@media(max-width:900px){
+  .hdr{flex-wrap:wrap;height:auto;padding:0.5rem 0.8rem;}
+  .brand-wrap{flex:1;}
+  .hdr-nav{flex-wrap:wrap;justify-content:flex-start;order:3;width:100%;margin-top:0.6rem;gap:0.3rem;}
+  .workspace{flex-direction:column;padding:0.4rem;gap:0.4rem;overflow-y:auto;height:calc(100vh - 100px);}
+  .lsb{width:100%;height:150px;flex-direction:row;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding:0.5rem;}
+  .lsb > div {display:flex;flex-direction:column;min-width:140px;margin-right:0.8rem;}
+  .canvas-wrap{flex:none;height:55vh;}
+  .rsb{width:100%;height:auto;padding:0.75rem;overflow-y:visible;}
+  .mbox{width:95%;padding:1.2rem;}
+  .stats-grid{grid-template-columns:repeat(3,1fr);}
+  .btm-bar {bottom:4px;flex-wrap:wrap;justify-content:center;transform:translateX(-50%) scale(0.85);transform-origin:bottom center;width:115%;left:50%;}
+  #shortcut-hint {display:none;}
+}
+
+/* ═══ EASY LEARNING UI ═════════════════════════════════════════════════════ */
+.academy-panel {
+  position: fixed; top: 0; right: -380px; width: 380px; height: 100vh;
+  background: rgba(6, 12, 10, 0.95); backdrop-filter: blur(40px);
+  border-left: 1px solid var(--emerald); z-index: 2000;
+  transition: right 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+  display: flex; flex-direction: column; box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+}
+.academy-panel.on { right: 0; }
+.academy-hdr {
+  padding: 1.5rem; border-bottom: 1px solid rgba(0, 77, 64, 0.3);
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to right, var(--emerald), transparent);
+}
+.academy-title { font-size: 1.1rem; font-weight: 800; color: var(--gold); letter-spacing: 0.5px; }
+.academy-close { background: none; border: none; color: var(--muted); cursor: pointer; font-size: 1.2rem; }
+.academy-body { flex: 1; overflow-y: auto; padding: 1.2rem; display: flex; flex-direction: column; gap: 1.5rem; }
+.academy-sec { background: rgba(255,255,255,0.03); border: 1px solid rgba(0, 77, 64, 0.2); border-radius: 12px; padding: 1rem; }
+.academy-sec h3 { font-size: 0.85rem; color: var(--gold); margin-bottom: 0.8rem; text-transform: uppercase; letter-spacing: 1px; display: flex; align-items: center; gap: 8px; }
+
+/* Search Bar */
+.search-wrap { position: relative; margin-bottom: 1rem; }
+.search-input {
+  width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--emerald);
+  padding: 0.6rem 1rem 0.6rem 2.2rem; border-radius: 20px; color: #fff; font-family: inherit; font-size: 0.85rem;
+}
+.search-icon { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--emerald-lt); font-size: 0.9rem; }
+
+/* Steps */
+.step-item { display: flex; gap: 12px; margin-bottom: 1rem; position: relative; }
+.step-num {
+  width: 24px; height: 24px; background: var(--emerald); color: var(--gold);
+  border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; font-weight: 800; flex-shrink: 0; border: 1px solid var(--gold);
+}
+.step-txt b { color: #fff; display: block; font-size: 0.82rem; margin-bottom: 2px; }
+.step-txt p { font-size: 0.75rem; color: var(--muted); line-height: 1.4; }
+
+/* IC Ref Card */
+.ic-ref-card {
+  background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05);
+  padding: 0.6rem; border-radius: 8px; margin-bottom: 0.5rem; transition: all 0.2s;
+}
+.ic-ref-card:hover { border-color: var(--emerald-lt); background: rgba(0, 77, 64, 0.1); }
+.ic-ref-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+.ic-ref-name { color: var(--gold); font-weight: 700; font-size: 0.82rem; }
+.ic-ref-pins { font-size: 0.65rem; color: var(--muted); }
+.ic-ref-desc { font-size: 0.72rem; color: rgba(255,255,255,0.6); }
+
+/* Checklist */
+.check-item { display: flex; gap: 8px; margin-bottom: 0.6rem; font-size: 0.78rem; color: var(--muted); align-items: flex-start; }
+.check-icon { color: var(--gold); font-size: 0.9rem; margin-top: 2px; }
+
+/* Help Button */
+.help-fab {
+  position: fixed; bottom: 20px; right: 20px; width: 48px; height: 48px;
+  background: var(--emerald); color: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 1.4rem;
+  cursor: pointer; box-shadow: 0 4px 20px rgba(0,0,0,0.4); border: 2px solid var(--gold);
+  transition: all 0.3s; z-index: 1500;
+}
+.help-fab:hover { transform: scale(1.1) rotate(10deg); box-shadow: 0 0 20px var(--gold-glow); }
+
+/* Tooltip */
+.q-tooltip {
+  position: fixed; pointer-events: none; padding: 0.6rem 0.9rem;
+  background: rgba(0, 77, 64, 0.8); backdrop-filter: blur(12px);
+  border: 1px solid var(--gold); border-radius: 8px; color: #fff;
+  font-size: 0.78rem; z-index: 3000; opacity: 0; transition: opacity 0.2s;
+  max-width: 220px; box-shadow: 0 8px 32px rgba(0,0,0,0.5); line-height: 1.4;
+}
+.q-tooltip.on { opacity: 1; }
+.q-tooltip-title { color: var(--gold); font-weight: 800; margin-bottom: 4px; display: block; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 0.5px; }
+
+/* Tutorial Overlay */
+.tut-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 2500;
+  display: none; pointer-events: none;
+}
+.tut-overlay.on { display: block; pointer-events: all; }
+.tut-box {
+  position: absolute; background: var(--bg3); border: 2px solid var(--gold);
+  padding: 1.2rem; border-radius: 15px; width: 300px; color: var(--txt);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.8); z-index: 2600;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.tut-box::before {
+  content: ''; position: absolute; width: 0; height: 0;
+  border-left: 10px solid transparent; border-right: 10px solid transparent;
+  border-bottom: 12px solid var(--gold); top: -12px; left: 20px;
+}
+.tut-box.above::before {
+  top: auto; bottom: -12px; border-bottom: none; border-top: 12px solid var(--gold);
+}
+.tut-hdr { font-size: 0.7rem; color: var(--gold); text-transform: uppercase; font-weight: 800; margin-bottom: 0.5rem; letter-spacing: 1px; }
+.tut-msg { font-size: 0.88rem; line-height: 1.5; margin-bottom: 1rem; }
+.tut-footer { display: flex; justify-content: space-between; align-items: center; }
+.tut-next { background: var(--gold); color: #000; border: none; padding: 0.4rem 1rem; border-radius: 6px; font-weight: 800; cursor: pointer; font-size: 0.75rem; }
+.tut-skip { color: var(--muted); background: none; border: none; font-size: 0.7rem; cursor: pointer; text-decoration: underline; }
+
+.highlight-target {
+  position: relative; z-index: 2501 !important;
+  box-shadow: 0 0 0 1000vh rgba(0,0,0,0.6), 0 0 20px 5px var(--gold) !important;
+  border-color: var(--gold) !important; pointer-events: all !important;
+}
+
+/* Audit Result Modal */
+.audit-res { margin-top: 1rem; padding: 0.8rem; border-radius: 8px; font-size: 0.82rem; }
+.audit-res.success { background: rgba(0, 229, 255, 0.1); border: 1px solid var(--acc); color: var(--acc); }
+.audit-res.warn { background: rgba(255, 170, 0, 0.1); border: 1px solid var(--warn); color: var(--warn); }
+.audit-item { margin-bottom: 0.4rem; display: flex; gap: 8px; }
+</style>
+</head>
+<body>
+<div id="errov"></div>
+
+<!-- ══ USER GUIDE MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="mod-guide">
+<div class="mbox" style="width:750px;max-width:95vw;">
+  <h2>📘 Comprehensive User Guide & Physics Theory</h2>
+  <div style="font-size:0.85rem;color:var(--muted);line-height:1.6;margin-bottom:1rem;">
+    Welcome to <b>Quantum Logic Pro</b>! This document contains the software instructions and a foundational crash course in Digital Logic.
+  </div>
+  
+  <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+    <!-- LEFT DISK: SOFTWARE USAGE -->
+    <div style="flex:1;min-width:260px;">
+      <h3 style="color:var(--acc);margin-bottom:0.4rem;font-size:0.9rem;border-bottom:1px solid rgba(0,229,255,0.2);padding-bottom:0.3rem;">💻 Software Instructions</h3>
+      
+      <div style="margin-bottom:0.8rem;">
+        <span style="font-weight:700;color:#fff;font-size:0.8rem;">1. Adding Components:</span>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-top:0.2rem;">
+          <b>Desktop:</b> Drag components from the left panel onto the canvas.<br>
+          <b>Mobile:</b> <b>Tap</b> any component in the left panel to add it instantly to your workspace.
+        </div>
+      </div>
+      
+      <div style="margin-bottom:0.8rem;">
+        <span style="font-weight:700;color:#fff;font-size:0.8rem;">2. Wiring & Interaction:</span>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-top:0.2rem;">
+          <b>Wiring:</b> Drag from a source dot (right) to a destination dot (left).<br>
+          <b>Inputs:</b> Click an <b>Input Switch (SW)</b> to toggle between 0 and 1.<br>
+          <b>Clock:</b> Add a Clock (CLK) for auto-pulsing signals. Use the left slider to adjust speed.
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.8rem;">
+        <span style="font-weight:700;color:#fff;font-size:0.8rem;">3. Navigation & Actions:</span>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-top:0.2rem;">
+          <b>Delete:</b> Right-click anything, or tap to select and press <b>🗑 Delete</b>.<br>
+          <b>Zoom/Pan:</b> Scroll wheel / <b>+/-</b> buttons to zoom. Middle-click drag to pan the canvas.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT DISK: EDUCATIONAL THEORY -->
+    <div style="flex:1;min-width:260px;">
+      <h3 style="color:#a07cff;margin-bottom:0.4rem;font-size:0.9rem;border-bottom:1px solid rgba(160,124,255,0.2);padding-bottom:0.3rem;">🎓 Digital Logic Theory 101</h3>
+      
+      <div style="margin-bottom:0.8rem;">
+        <span style="font-weight:700;color:#fff;font-size:0.8rem;">What is a Logic Gate?</span>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-top:0.2rem;">
+          At the level of physics, logic gates are built using microscopic <b>transistors</b> acting as electronic switches. They process binary states: Voltage High (1) and Voltage Low (0), dictating how modern computers calculate.
+        </div>
+      </div>
+      
+      <div style="margin-bottom:0.8rem;">
+        <span style="font-weight:700;color:#fff;font-size:0.8rem;">The Universal Gates:</span>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-top:0.2rem;">
+          <b>NAND</b> and <b>NOR</b> are called <i>Universal Gates</i>. In physics & engineering, it is cheaper to build chips using only NAND gates. You can construct ANY other gate (AND, OR, NOT) using exclusively NANDs! Try testing this in the Simulator.
+        </div>
+      </div>
+
+      <div style="margin-bottom:0.8rem;">
+        <span style="font-weight:700;color:#fff;font-size:0.8rem;">Combinational vs Sequential:</span>
+        <div style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-top:0.2rem;">
+          <b>Combinational</b> circuits (like Adders) compute outputs instantly based on current inputs. <b>Sequential</b> circuits (like Latches or Flip-Flops) use feedback loops to "remember" past states, forming the basis of RAM and computer memory.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7400-SERIES IC MASTERCLASS -->
+  <div style="margin-top:1.5rem;background:rgba(124,77,255,0.05);border:1px solid rgba(124,77,255,0.15);padding:1.2rem;border-radius:9px;">
+    <h3 style="color:#a07cff;margin-bottom:0.8rem;font-size:1.1rem;display:flex;align-items:center;gap:0.5rem;">
+      <span style="font-size:1.4rem;">🔌</span> 7400-Series IC Masterclass
+    </h3>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;">
+      <div>
+        <h4 style="color:#fff;font-size:0.85rem;margin-bottom:0.4rem;">1. The Pin Numbering Rule</h4>
+        <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">
+          Hold the IC so the <b>U-shaped notch</b> is at the top. <b>Pin 1</b> is always the top-left pin. 
+          The count goes <b>down</b> the left side and then <b>up</b> the right side in a U-pattern.
+          <br><br>
+          <i>Example (14-pin):</i> Left side is 1–7 (top to bottom), Right side is 8–14 (bottom to top).
+        </p>
+      </div>
+      <div>
+        <h4 style="color:#fff;font-size:0.85rem;margin-bottom:0.4rem;">2. The Power Requirement</h4>
+        <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">
+          Real ICs don't work without electricity! 
+          <br>• <b>VCC (Power):</b> Usually the highest pin (e.g., Pin 14). Connect to +5V.
+          <br>• <b>GND (Ground):</b> Usually the middle-bottom pin (e.g., Pin 7). Connect to 0V.
+          <br><br>
+          In <b>Quantum Logic Pro</b>, the chip will show "○ NO POWER" until both are connected.
+        </p>
+      </div>
+    </div>
+    
+    <h4 style="color:#fff;font-size:0.85rem;margin-top:1.2rem;margin-bottom:0.6rem;">3. IC Library Reference</h4>
+    <table style="width:100%;font-size:0.72rem;color:var(--muted);border-collapse:collapse;">
+      <tr style="background:rgba(255,255,255,0.03);border-bottom:1px solid rgba(255,255,255,0.06);">
+        <th style="padding:6px;text-align:left;color:var(--acc);">Chip</th>
+        <th style="padding:6px;text-align:left;color:var(--acc);">Description</th>
+        <th style="padding:6px;text-align:left;color:var(--acc);">Internal Logic</th>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.03);">
+        <td style="padding:6px;color:#fff;font-weight:700;">7408</td>
+        <td style="padding:6px;">Quad 2-Input AND</td>
+        <td style="padding:6px;">Contains 4 separate AND gates. Saves space compared to individual gates.</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.03);">
+        <td style="padding:6px;color:#fff;font-weight:700;">7400</td>
+        <td style="padding:6px;">Quad 2-Input NAND</td>
+        <td style="padding:6px;">The "King of ICs". Used to build any other logic function.</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.03);">
+        <td style="padding:6px;color:#fff;font-weight:700;">7404</td>
+        <td style="padding:6px;">Hex Inverter</td>
+        <td style="padding:6px;">Contains 6 NOT gates. Essential for signal complementation.</td>
+      </tr>
+      <tr style="border-bottom:1px solid rgba(255,255,255,0.03);">
+        <td style="padding:6px;color:#fff;font-weight:700;">7483</td>
+        <td style="padding:6px;">4-Bit Full Adder</td>
+        <td style="padding:6px;">Complex circuit that adds two 4-bit binary numbers instantly.</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- DEEP STUDY GUIDE & PRACTICAL USAGE -->
+  <div style="margin-top:1.5rem;border-top:1px solid rgba(255,255,255,0.08);padding-top:1.5rem;">
+    <h3 style="color:var(--acc3);margin-bottom:0.8rem;font-size:1.1rem;">🧠 Advanced Digital Concepts</h3>
+    
+    <div style="display:flex;gap:1.5rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:260px;background:rgba(255,255,255,0.02);padding:1rem;border-radius:9px;border:1px solid rgba(255,255,255,0.05);">
+        </p>
+      </div>
+
+      <div style="flex:1;min-width:260px;background:rgba(255,255,255,0.02);padding:1rem;border-radius:9px;border:1px solid rgba(255,255,255,0.05);">
+        <h4 style="color:#fff;font-size:0.85rem;margin-bottom:0.4rem;">2. Semiconductor Physics</h4>
+        <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;margin-bottom:0.5rem;">
+          Physically, gates are made of <b>MOSFETs</b> (Metal-Oxide-Semiconductor Field-Effect Transistors). They utilize N-type and P-type semiconductors.
+        </p>
+        <p style="font-size:0.75rem;color:var(--muted);line-height:1.5;">
+          Applying a voltage to the <i>gate</i> terminal alters the conductivity of the channel beneath it, allowing or blocking electron flow. This is the quantum mechanical reality bridging software and hardware.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem;background:rgba(0,229,255,0.04);border:1px solid rgba(0,229,255,0.15);padding:1.2rem;border-radius:9px;">
+    <h3 style="color:var(--acc);margin-bottom:0.6rem;font-size:1rem;">🌍 What is the Practical Use of This?</h3>
+    <ul style="font-size:0.8rem;color:var(--muted);line-height:1.6;margin-left:1.2rem;">
+      <li style="margin-bottom:0.4rem;"><b>Processors & CPUs:</b> Every computer, smartphone, and smart TV operates using billions of logic gates. They form ALUs (Arithmetic Logic Units) that execute all mathematical and logical instructions.</li>
+      <li style="margin-bottom:0.4rem;"><b>Memory Storage:</b> Flip-flops (built from NAND/NOR gates) are used to store bits of data. This is the basis of SRAM (Static RAM) and CPU cache memory.</li>
+      <li style="margin-bottom:0.4rem;"><b>Cryptography & Security:</b> The XOR gate is foundational to modern encryption algorithms (like AES) because of its perfectly balanced bit-flipping properties.</li>
+      <li><b>Automation & Control Systems:</b> Industrial machines, traffic lights, and home automation systems use combinational logic to make decisions based on various sensor inputs (e.g., IF motion AND dark THEN turn on light).</li>
+    </ul>
+  </div>
+  
+  <button class="mcl" id="guide-close" style="margin-top:1.5rem;">Close Guide</button>
+</div></div>
+
+<!-- ══ REFERENCE MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="mod-ref">
+<div class="mbox">
+  <h2>⚛ Gate Reference — Boolean Algebra</h2>
+  <div class="mrow"><span class="mg">AND</span><span class="ms">Y = A · B</span><span class="md">HIGH only when ALL inputs HIGH.</span></div>
+  <div class="mrow"><span class="mg">OR</span><span class="ms">Y = A + B</span><span class="md">HIGH when ANY input is HIGH.</span></div>
+  <div class="mrow"><span class="mg">NOT</span><span class="ms">Y = Ā</span><span class="md">Single input inverter.</span></div>
+  <div class="mrow"><span class="mg">NAND</span><span class="ms">Y = ¬(A·B)</span><span class="md">NOT-AND. Universal gate.</span></div>
+  <div class="mrow"><span class="mg">NOR</span><span class="ms">Y = ¬(A+B)</span><span class="md">NOT-OR. Universal gate.</span></div>
+  <div class="mrow"><span class="mg">XOR</span><span class="ms">Y = A ⊕ B</span><span class="md">HIGH when inputs DIFFER.</span></div>
+  <div class="mrow"><span class="mg">XNOR</span><span class="ms">Y = ¬(A⊕B)</span><span class="md">HIGH when inputs MATCH.</span></div>
+  <div class="mrow"><span class="mg">CLOCK</span><span class="ms">f = 1–10 Hz</span><span class="md">Auto-toggles at set frequency.</span></div>
+  <div class="mtip">🖱 <b>Drag/Tap</b> from sidebar · <b>Click</b> input to toggle · <b>Drag node</b> to wire<br>
+    ❌ <b>Right-click</b> or <b>Delete btn</b> to remove · 🖱 <b>Scroll / +/-</b> to zoom<br>
+    ⌨ <b>Del</b>=delete selected · <b>Ctrl+Z</b>=undo · <b>Ctrl+A</b>=select all · <b>Esc</b>=cancel</div>
+  <button class="mcl" id="ref-close">Close</button>
+</div></div>
+
+<!-- ══ SHORTCUTS MODAL ══════════════════════════════════════════════════════ -->
+<div class="modal-bg" id="mod-keys">
+<div class="mbox">
+  <h2>⌨ Keyboard Shortcuts</h2>
+  <table class="ktbl">
+    <tr><td>Del / Backspace</td><td>Delete selected components</td></tr>
+    <tr><td>Ctrl + Z</td><td>Undo last action</td></tr>
+    <tr><td>Ctrl + Y</td><td>Redo</td></tr>
+    <tr><td>Ctrl + A</td><td>Select all components</td></tr>
+    <tr><td>Ctrl + C</td><td>Copy selected</td></tr>
+    <tr><td>Ctrl + V</td><td>Paste</td></tr>
+    <tr><td>Ctrl + S</td><td>Export circuit JSON</td></tr>
+    <tr><td>Escape</td><td>Cancel wire / deselect</td></tr>
+    <tr><td>Space</td><td>Toggle selected inputs</td></tr>
+    <tr><td>Scroll Wheel</td><td>Zoom in / out</td></tr>
+    <tr><td>Middle Mouse</td><td>Pan canvas</td></tr>
+    <tr><td>Shift + Click</td><td>Add to / remove from selection</td></tr>
+    <tr><td>G</td><td>Toggle grid snap</td></tr>
+    <tr><td>F</td><td>Fit all components on screen</td></tr>
+  </table>
+  <button class="mcl" id="keys-close">Close</button>
+</div></div>
+
+<!-- ══ EXPORT/IMPORT MODAL ══════════════════════════════════════════════════ -->
+<div class="modal-bg" id="mod-io">
+<div class="mbox">
+  <h2>💾 Export / Import Circuit</h2>
+  <p style="font-size:0.8rem;color:var(--muted);margin-bottom:0.7rem">Copy the JSON below to save your circuit, or paste a circuit JSON to load it.</p>
+  <textarea class="code-area" id="io-area" spellcheck="false"></textarea>
+  <div style="display:flex;gap:0.5rem;margin-top:0.7rem">
+    <button class="abtn" id="io-export" style="flex:1">📋 Copy JSON</button>
+    <button class="abtn sec" id="io-import" style="flex:1">📂 Load JSON</button>
+  </div>
+  <button class="mcl" id="io-close" style="margin-top:0.5rem">Close</button>
+</div></div>
+
+<!-- ══ HEADER ════════════════════════════════════════════════════════════════ -->
+<header class="hdr">
+  <div class="brand-wrap">
+    <div class="brand-name">M. SAMEER KHAN</div>
+    <div class="brand-sub">BS Physics · 4th Semester · Quantum Logic Pro</div>
+  </div>
+  <nav class="hdr-nav">
+    <button class="nb on" id="nb-sand">⚡ Sandbox</button>
+    <button class="nb"    id="nb-exam">📋 Exam</button>
+    <button class="nb"    id="nb-ref" >📖 Reference</button>
+    <button class="nb"    id="nb-guide">📘 Guide</button>
+    <button class="nb"    id="nb-keys">⌨ Shortcuts</button>
+    <button class="nb"    id="nb-io"  >💾 Export</button>
+  </nav>
+  <div class="hdr-right">
+    <span class="pill pill-p">BS Physics</span>
+    <span class="pill pill-s">4th Sem</span>
+    <button class="ico-btn" id="btn-theme">🌙</button>
+  </div>
+</header>
+
+<!-- ══ MAIN ══════════════════════════════════════════════════════════════════ -->
+<div class="workspace">
+
+  <!-- LEFT SIDEBAR -->
+  <aside class="panel lsb">
+    <div class="lsb-title">Components</div>
+    <div>
+      <div class="sec-lbl">I / O</div>
+      <div class="draggable" draggable="true" data-type="input_node"><span class="gico">SW</span>Input Switch</div>
+      <div class="draggable" draggable="true" data-type="output_node"><span class="gico">💡</span>Output LED</div>
+      <div class="draggable" draggable="true" data-type="clock_node"><span class="gico clk">CLK</span>Clock</div>
+    </div>
+    <div>
+      <div class="sec-lbl">Basic Gates</div>
+      <div class="draggable" draggable="true" data-type="and_gate"><span class="gico">·</span>AND Gate</div>
+      <div class="draggable" draggable="true" data-type="or_gate"><span class="gico">+</span>OR Gate</div>
+      <div class="draggable" draggable="true" data-type="not_gate"><span class="gico">¬</span>NOT Gate</div>
+      <div class="draggable" draggable="true" data-type="buf_gate"><span class="gico">▷</span>Buffer</div>
+    </div>
+    <div>
+      <div class="sec-lbl">Advanced Gates</div>
+      <div class="draggable" draggable="true" data-type="nand_gate"><span class="gico">↑</span>NAND Gate</div>
+      <div class="draggable" draggable="true" data-type="nor_gate"><span class="gico">↓</span>NOR Gate</div>
+      <div class="draggable" draggable="true" data-type="xor_gate"><span class="gico">⊕</span>XOR Gate</div>
+      <div class="draggable" draggable="true" data-type="xnor_gate"><span class="gico">≡</span>XNOR Gate</div>
+    </div>
+    <!-- CLOCK SPEED -->
+    <div class="clk-ctrl">
+      <div class="clk-row"><span class="clk-lbl">⏱ Clock Speed</span><span class="clk-val" id="clk-val">2 Hz</span></div>
+      <input type="range" id="clk-speed" min="1" max="20" value="2">
+    </div>
+    <!-- POWER NODES -->
+    <div>
+      <div class="sec-lbl">Power Nodes</div>
+      <div class="pwr-draggable" draggable="true" data-type="vcc_node">
+        <span class="pwr-ico vcc">V⁺</span>V<sub>CC</sub> +5V
+      </div>
+      <div class="pwr-draggable gnd" draggable="true" data-type="gnd_node">
+        <span class="pwr-ico gnd">⏚</span>GND 0V
+      </div>
+    </div>
+    <!-- 7400-SERIES ICs -->
+    <div>
+      <div class="sec-lbl">7400-Series ICs</div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7408">
+        <span class="ic-ico">74LS</span>7408 Quad AND<span class="ic-series">14-pin</span>
+      </div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7400">
+        <span class="ic-ico">74LS</span>7400 Quad NAND<span class="ic-series">14-pin</span>
+      </div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7432">
+        <span class="ic-ico">74LS</span>7432 Quad OR<span class="ic-series">14-pin</span>
+      </div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7486">
+        <span class="ic-ico">74LS</span>7486 Quad XOR<span class="ic-series">14-pin</span>
+      </div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7404">
+        <span class="ic-ico">74LS</span>7404 Hex NOT<span class="ic-series">14-pin</span>
+      </div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7402">
+        <span class="ic-ico">74LS</span>7402 Quad NOR<span class="ic-series">14-pin</span>
+      </div>
+      <div class="ic-draggable" draggable="true" data-type="ic_7483">
+        <span class="ic-ico">74LS</span>7483 4-Bit Adder<span class="ic-series">16-pin</span>
+      </div>
+    </div>
+    <!-- QUICK-BUILD CIRCUITS -->
+    <div>
+      <div class="sec-lbl">⚡ Quick-Build Library</div>
+      <button class="qb-btn" data-qb="adder4bit">🔢 4-Bit Binary Adder<span class="qb-badge">Real-IC</span></button>
+      <button class="qb-btn" data-qb="alarm">🚨 Anti-Theft Alarm<span class="qb-badge">Real-IC</span></button>
+      <button class="qb-btn" data-qb="parity">⚖ Parity Checker<span class="qb-badge">Real-IC</span></button>
+    </div>
+    <!-- TEMPLATES -->
+    <div>
+      <div class="sec-lbl">Gate Templates</div>
+      <button class="tpl-btn" data-tpl="half_adder">➕ Half Adder</button>
+      <button class="tpl-btn" data-tpl="full_adder">➕ Full Adder</button>
+      <button class="tpl-btn" data-tpl="sr_latch">🔒 SR Latch</button>
+      <button class="tpl-btn" data-tpl="d_latch">🔒 D Latch</button>
+      <button class="tpl-btn" data-tpl="mux2">🔀 2:1 MUX</button>
+      <button class="tpl-btn" data-tpl="xor_nand">🔧 XOR→NAND</button>
+    </div>
+  </aside>
+
+  <!-- CANVAS -->
+  <section class="canvas-wrap" id="sim-area">
+    <canvas id="cv"></canvas>
+    <div id="sel-box"></div>
+    <div id="toast"></div>
+    <div id="zoom-ctrls">
+      <div class="zbtn" id="btn-zin" title="Zoom In">+</div>
+      <div class="zbtn" id="btn-zout" title="Zoom Out">−</div>
+      <div id="zoom-lbl">100%</div>
+    </div>
+    <div id="shortcut-hint">Del=delete &nbsp;·&nbsp; Ctrl+Z=undo &nbsp;·&nbsp; F=fit &nbsp;·&nbsp; G=snap</div>
+    <div class="btm-bar">
+      <button class="cb red"      id="cb-clear">🗑 Clear</button>
+      <button class="cb"          id="cb-undo">↩</button>
+      <button class="cb"          id="cb-redo">↪</button>
+      <button class="cb sep"      id="cb-fit">⊡ Fit</button>
+      <button class="cb"          id="cb-grid">⊞ Snap</button>
+      <button class="cb"          id="cb-layout">⊟ Layout</button>
+      <button class="cb sep"      id="cb-png">📷 PNG</button>
+      <button class="cb sep"      id="cb-audit" title="Run logic check on current circuit">🔍 Audit</button>
+      <button class="cb sep"      id="cb-clk" title="Start/stop all clocks">⏵ Clock</button>
+      <button class="cb red sep"  id="cb-del" title="Delete Selected">🗑 Delete</button>
+    </div>
+  </section>
+
+  <!-- RIGHT SIDEBAR -->
+  <aside class="panel rsb">
+
+    <!-- SANDBOX PANEL -->
+    <div id="ctx-sand" class="ctx-view on">
+      <div class="sec-title">Live State</div>
+      <div class="stats-grid">
+        <div class="sbox"><div class="sv" id="st-gates">0</div><div class="sl">Gates</div></div>
+        <div class="sbox"><div class="sv" id="st-wires">0</div><div class="sl">Wires</div></div>
+        <div class="sbox"><div class="sv" id="st-out" style="color:var(--muted)">—</div><div class="sl">Output</div></div>
+      </div>
+
+      <div>
+        <div class="sec-title">Live Truth Table</div>
+        <table class="tt" id="tt-live">
+          <thead><tr><th>A</th><th>B</th><th>Out</th></tr></thead>
+          <tbody>
+            <tr id="ttr0"><td>0</td><td>0</td><td id="tt00" class="tv0">—</td></tr>
+            <tr id="ttr1"><td>0</td><td>1</td><td id="tt01" class="tv0">—</td></tr>
+            <tr id="ttr2"><td>1</td><td>0</td><td id="tt10" class="tv0">—</td></tr>
+            <tr id="ttr3"><td>1</td><td>1</td><td id="tt11" class="tv0">—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="ginfo" id="ginfo">
+        <h4 id="ginfo-title"></h4>
+        <div id="ginfo-text"></div>
+      </div>
+
+      <div>
+        <div class="sec-title">Detected Function</div>
+        <div class="bexpr" id="bexpr">—</div>
+      </div>
+
+      <div>
+        <div class="sec-title">Oscilloscope</div>
+        <div class="osc-wrap">
+          <div class="osc-title">Output Signal ▶</div>
+          <canvas id="osc-canvas"></canvas>
+        </div>
+      </div>
+
+      <div>
+        <div class="sec-title">Circuit Analysis</div>
+        <div class="card" style="padding:0.6rem">
+          <div class="cmplx-row"><span class="cmplx-lbl">Gate count</span><span class="cmplx-val" id="cx-gates">0</span></div>
+          <div class="cmplx-row"><span class="cmplx-lbl">Logic depth</span><span class="cmplx-val" id="cx-depth">0</span></div>
+          <div class="cmplx-row"><span class="cmplx-lbl">Max fan-out</span><span class="cmplx-val" id="cx-fanout">0</span></div>
+          <div class="cmplx-row"><span class="cmplx-lbl">Total inputs</span><span class="cmplx-val" id="cx-ins">0</span></div>
+          <div class="cmplx-row"><span class="cmplx-lbl">Total outputs</span><span class="cmplx-val" id="cx-outs">0</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <p>1. <b>Drag</b> component from left panel.</p>
+        <p>2. <b>Click</b> Input Switch to toggle 0/1.</p>
+        <p>3. <b>Drag a node dot</b> → another to wire.</p>
+        <p>4. <b>Right-click</b> to delete component/wire.</p>
+        <p>5. <b>Shift+click</b> to multi-select &amp; move.</p>
+      </div>
+    </div>
+
+    <!-- EXAM PANEL -->
+    <div id="ctx-exam" class="ctx-view">
+      <div class="sec-title">Exam Challenges</div>
+      <div class="enav" id="enav"></div>
+      <div class="card" style="padding:0.75rem">
+        <div style="font-weight:700;color:var(--txt);margin-bottom:0.35rem;font-size:0.9rem" id="etitle">—</div>
+        <div id="edesc" style="line-height:1.5"></div>
+        <span class="dbadge d-beg" id="ediff">—</span>
+        <div id="ett-wrap" style="display:none;margin-top:0.55rem">
+          <div style="font-size:0.65rem;color:var(--muted);margin-bottom:0.25rem">Expected:</div>
+          <table class="tt" id="ett"></table>
+        </div>
+      </div>
+      <button class="abtn sec" id="btn-hint">💡 Show Hint</button>
+      <div class="hbox" id="hbox"></div>
+      <button class="abtn" id="btn-submit">✅ Submit Circuit</button>
+      <div class="fb" id="efb"></div>
+      <div class="sbar-wrap" id="sbar-wrap" style="display:none">
+        <div class="sbar-top"><span>Score</span><span id="sbar-pct">0%</span></div>
+        <div class="sbar-bg"><div class="sbar-fill" id="sbar-fill"></div></div>
+      </div>
+      <div style="margin-top:0.65rem">
+        <div class="sec-title">Progress</div>
+        <div class="prog-dots" id="pdots"></div>
+      </div>
+    </div>
+
+  </aside>
+</div>
+
+<!-- ══ QUANTUM ACADEMY PANEL ════════════════════════════════════════════════ -->
+<div class="academy-panel" id="academy-panel">
+  <div class="academy-hdr">
+    <div class="academy-title">Quantum Academy</div>
+    <button class="academy-close" id="academy-close">✕</button>
+  </div>
+  <div class="academy-body">
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input type="text" class="search-input" id="academy-search" placeholder="Search components or theory...">
+    </div>
+
+    <!-- GETTING STARTED -->
+    <div class="academy-sec">
+      <h3>🚀 Getting Started</h3>
+      <div class="step-item">
+        <div class="step-num">1</div>
+        <div class="step-txt"><b>Place Components</b><p>Drag an IC or Logic Gate from the left sidebar onto the canvas.</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">2</div>
+        <div class="step-txt"><b>Power Up</b><p>Connect Pin 14 to VCC (+5V) and Pin 7 to GND (0V) for ICs.</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">3</div>
+        <div class="step-txt"><b>Add Inputs</b><p>Use Input Switches or Clocks to provide signals to your gates.</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">4</div>
+        <div class="step-txt"><b>Wire Logic</b><p>Drag from an output node to an input node to create connections.</p></div>
+      </div>
+      <div class="step-item">
+        <div class="step-num">5</div>
+        <div class="step-txt"><b>Check Output</b><p>Connect an LED or use the Oscilloscope to see your results.</p></div>
+      </div>
+    </div>
+
+    <!-- IC REFERENCE LIBRARY -->
+    <div class="academy-sec">
+      <h3>🔌 IC Reference Library</h3>
+      <div id="ic-library-list">
+        <!-- populated by JS -->
+      </div>
+    </div>
+
+    <!-- TROUBLESHOOTING CHECKLIST -->
+    <div class="academy-sec">
+      <h3>🛡 Perfect Circuit Checklist</h3>
+      <div class="check-item"><span class="check-icon">✔</span>Are all ICs powered (VCC + GND)?</div>
+      <div class="check-item"><span class="check-icon">✔</span>Any floating (unconnected) inputs?</div>
+      <div class="check-item"><span class="check-icon">✔</span>Is the clock running for sequential logic?</div>
+      <div class="check-item"><span class="check-icon">✔</span>Check for accidental logic loops.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TUTORIAL OVERLAY ════════════════════════════════════════════════════ -->
+<div class="tut-overlay" id="tut-overlay">
+  <div class="tut-box" id="tut-box">
+    <div class="tut-hdr" id="tut-step-lbl">Tutorial Step 1</div>
+    <div class="tut-msg" id="tut-msg">Hello! I'm your digital lab assistant. Let's build a NAND gate circuit.</div>
+    <div class="tut-footer">
+      <button class="tut-skip" id="tut-skip">End Tutorial</button>
+      <button class="tut-next" id="tut-next">Got it!</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ CONTEXTUAL TOOLTIP ══════════════════════════════════════════════════ -->
+<div class="q-tooltip" id="q-tooltip">
+  <span class="q-tooltip-title" id="q-tooltip-title">Contextual Help</span>
+  <div id="q-tooltip-msg">Explanation goes here.</div>
+</div>
+
+<!-- ══ FLOATING HELP BUTTON ════════════════════════════════════════════════ -->
+<div class="help-fab" id="help-fab" title="Open Quantum Academy">?</div>
+
+<!-- ══════════════════════════════════════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════════════════════════════════════════ -->
+<script>
+'use strict';
+window.onerror=(m,_,l)=>{const e=document.getElementById('errov');e.style.display='block';e.textContent='⚠ '+m+' (line '+l+')';};
+
+/* ── CANVAS & CTX ────────────────────────────────────────────────────────── */
+const cv  = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+
+/* ── STATE ───────────────────────────────────────────────────────────────── */
+let comps=[], wires=[];
+let drag=null, link=null;
+let mx=0, my=0;
+let selected=new Set();
+let selBox=null;      // {x,y,w,h} rubber-band
+let isPanning=false, panStart={x:0,y:0}, panOrigin={x:0,y:0};
+// Viewport transform
+let camX=0, camY=0, camZ=1;
+// Snap
+let snapOn=true, SNAP=20;
+// Clock
+let clockRunning=false, clockHz=2, clockTimer=null;
+// Undo/Redo
+let undoStack=[], redoStack=[], MAX_UNDO=60;
+// Oscilloscope
+let oscBuffer=[], OSC_LEN=240;
+// Exam
+let examMode=false, curProblem=null, curIdx=0;
+let solved=new Set();
+// Copy/paste clipboard
+let clipboard=[];
+// Particle effects
+let particles=[];
+// Light theme
+let lightTheme=false;
+// Gate info
+const GINFO={
+  and_gate: {sym:'Y=A·B',     desc:'Output HIGH only when ALL inputs are HIGH.'},
+  or_gate:  {sym:'Y=A+B',     desc:'Output HIGH when ANY input is HIGH.'},
+  not_gate: {sym:'Y=Ā',       desc:'Single-input inverter. Output = NOT(input).'},
+  buf_gate: {sym:'Y=A',       desc:'Buffer. Passes signal unchanged. Used for fan-out.'},
+  nand_gate:{sym:'Y=¬(A·B)',  desc:'NOT-AND. Universal gate. Output LOW only when all HIGH.'},
+  nor_gate: {sym:'Y=¬(A+B)',  desc:'NOT-OR. Universal gate. Output HIGH only when all LOW.'},
+  xor_gate: {sym:'Y=A⊕B',    desc:'Output HIGH when inputs DIFFER.'},
+  xnor_gate:{sym:'Y=¬(A⊕B)', desc:'Equality gate. HIGH when inputs MATCH.'},
+  input_node: {sym:'INPUT',   desc:'Click to toggle signal. Shift+Space toggles when selected.'},
+  output_node:{sym:'OUTPUT',  desc:'Displays the final output of your circuit.'},
+  clock_node: {sym:'CLK',     desc:'Oscillates automatically. Adjust frequency with the slider.'},
+  vcc_node:   {sym:'VCC +5V', desc:'Power supply. Outputs logic-1 always. Connect to IC VCC pin.'},
+  gnd_node:   {sym:'GND 0V',  desc:'Ground reference. Outputs logic-0. Connect to IC GND pin.'},
+  ic_7408:{sym:'Quad AND',    desc:'SN74LS08 — Four independent 2-input AND gates. Needs VCC pin 14 + GND pin 7.'},
+  ic_7400:{sym:'Quad NAND',   desc:'SN74LS00 — Four independent 2-input NAND gates. Needs VCC pin 14 + GND pin 7.'},
+  ic_7432:{sym:'Quad OR',     desc:'SN74LS32 — Four independent 2-input OR gates. Needs VCC pin 14 + GND pin 7.'},
+  ic_7486:{sym:'Quad XOR',    desc:'SN74LS86 — Four independent 2-input XOR gates. Needs VCC pin 14 + GND pin 7.'},
+  ic_7404:{sym:'Hex NOT',     desc:'SN74LS04 — Six independent inverters (NOT gates). Needs VCC pin 14 + GND pin 7.'},
+  ic_7402:{sym:'Quad NOR',    desc:'SN74LS02 — Four independent 2-input NOR gates. Needs VCC pin 14 + GND pin 7.'},
+  ic_7483:{sym:'4-Bit Adder', desc:'SN74LS83 — Full 4-bit binary adder with carry. Needs VCC pin 16 + GND pin 8.'},
+};
+const EXPR_MAP={
+  '0001':'Y = A · B  (AND)','0111':'Y = A + B  (OR)',
+  '1110':'Y = ¬(A·B)  (NAND)','1000':'Y = ¬(A+B)  (NOR)',
+  '0110':'Y = A ⊕ B  (XOR)','1001':'Y = ¬(A⊕B)  (XNOR)',
+  '0000':'Y = 0  (Always OFF)','1111':'Y = 1  (Always ON)',
+  '0011':'Y = A  (Buffer A)','1100':'Y = Ā  (NOT A)',
+  '0101':'Y = B  (Buffer B)','1010':'Y = B̄  (NOT B)',
+};
+
+/* ── CANVAS RESIZE ───────────────────────────────────────────────────────── */
+function resizeCv(){
+  const r=cv.parentElement.getBoundingClientRect();
+  if(r.width>0&&r.height>0){cv.width=r.width;cv.height=r.height;}
+}
+new ResizeObserver(resizeCv).observe(cv.parentElement);
+resizeCv();
+
+/* ── TOAST ───────────────────────────────────────────────────────────────── */
+let toastTmr=null;
+function toast(msg,dur=1700){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.classList.add('on');
+  clearTimeout(toastTmr);toastTmr=setTimeout(()=>t.classList.remove('on'),dur);
+}
+
+/* ── SNAP ────────────────────────────────────────────────────────────────── */
+function snap(v){return snapOn?Math.round(v/SNAP)*SNAP:v;}
+
+/* ── COORDINATE TRANSFORM ────────────────────────────────────────────────── */
+function toWorld(sx,sy){return{x:(sx-camX)/camZ,y:(sy-camY)/camZ};}
+function toScreen(wx,wy){return{x:wx*camZ+camX,y:wy*camZ+camY};}
+
+/* ── NODE CLASS ──────────────────────────────────────────────────────────── */
+class Node{
+  constructor(parent,type,ox,oy,idx=0){
+    this.parent=parent;this.type=type;this.ox=ox;this.oy=oy;this.idx=idx;
+    this.value=0;this.r=9; // Increased radius
+    this.hover=false;
+  }
+  wx(){return this.parent.x+this.ox;}
+  wy(){return this.parent.y+this.oy;}
+  draw(){
+    const sx=this.wx()*camZ+camX, sy=this.wy()*camZ+camY;
+    const sr=this.r*camZ;
+    const isSel = this.hover || (drag && drag===this.parent);
+    
+    if(this.value){
+      const g=ctx.createRadialGradient(sx,sy,0,sx,sy,sr*3.2);
+      g.addColorStop(0,'rgba(0,229,255,0.6)');g.addColorStop(1,'rgba(0,229,255,0)');
+      ctx.beginPath();ctx.arc(sx,sy,sr*3.2,0,Math.PI*2);ctx.fillStyle=g;ctx.fill();
+    }
+    
+    // Outer hover ring
+    if(this.hover){
+      ctx.beginPath();ctx.arc(sx,sy,sr*2.2,0,Math.PI*2);
+      ctx.strokeStyle='rgba(0,229,255,0.4)';ctx.lineWidth=2*camZ;ctx.stroke();
+    }
+
+    ctx.beginPath();ctx.arc(sx,sy,sr,0,Math.PI*2);
+    ctx.fillStyle=this.value?'#00e5ff':(this.hover?'#3a3e52':'#252838');
+    ctx.strokeStyle=this.value?'rgba(0,229,255,0.9)':'rgba(255,255,255,0.3)';
+    ctx.lineWidth=2*camZ;ctx.fill();ctx.stroke();
+    
+    // Label hint on hover
+    if(this.hover && this.pinLabel){
+      ctx.font=`bold ${10}px Outfit`; ctx.fillStyle='#fff'; ctx.textAlign='center';
+      ctx.fillText(this.pinLabel, sx, sy - sr*2.5);
+    }
+  }
+}
+
+/* ── WIRE CLASS ──────────────────────────────────────────────────────────── */
+class Wire{
+  constructor(from,to){this.from=from;this.to=to;this.value=0;}
+  draw(){
+    const sx=this.from.wx()*camZ+camX, sy=this.from.wy()*camZ+camY;
+    const ex=this.to.wx()*camZ+camX,   ey=this.to.wy()*camZ+camY;
+    const span=Math.abs(ex-sx), cp=Math.max(50*camZ,span*0.45);
+    ctx.beginPath();ctx.moveTo(sx,sy);
+    ctx.bezierCurveTo(sx+cp,sy,ex-cp,ey,ex,ey);
+    ctx.strokeStyle=this.value?'#00e5ff':'#2e344e';
+    ctx.lineWidth=(this.value?3.5:2.5)*camZ;
+    if(this.value){ctx.shadowColor='#00e5ff';ctx.shadowBlur=10;}
+    ctx.stroke();ctx.shadowBlur=0;
+  }
+  mid(){
+    const sx=this.from.wx(),sy=this.from.wy();
+    const ex=this.to.wx(),ey=this.to.wy();
+    return{x:(sx+ex)/2,y:(sy+ey)/2};
+  }
+}
+
+/* ── COMPONENT CLASS ─────────────────────────────────────────────────────── */
+class Comp{
+  constructor(x,y,type){
+    this.x=x;this.y=y;this.type=type;
+    this.w=84;this.h=52;
+    this.inputs=[];this.outputs=[];
+    this.label=type.replace('_gate','').replace('_node','').toUpperCase();
+    this.state=0;
+    this.flashTimer=0;
+    this._initNodes();
+  }
+  _initNodes(){
+    const two=['and_gate','or_gate','nand_gate','nor_gate','xor_gate','xnor_gate'];
+    if(two.includes(this.type)){
+      this.inputs.push(new Node(this,'in',0,16,0));
+      this.inputs.push(new Node(this,'in',0,36,1));
+      this.outputs.push(new Node(this,'out',this.w,26,0));
+    }else if(this.type==='not_gate'||this.type==='buf_gate'){
+      this.inputs.push(new Node(this,'in',0,26,0));
+      this.outputs.push(new Node(this,'out',this.w,26,0));
+    }else if(this.type==='input_node'){
+      this.w=56;this.h=56;
+      this.outputs.push(new Node(this,'out',this.w,28,0));
+    }else if(this.type==='output_node'){
+      this.w=56;this.h=56;
+      this.inputs.push(new Node(this,'in',0,28,0));
+    }else if(this.type==='clock_node'){
+      this.w=56;this.h=56;
+      this.outputs.push(new Node(this,'out',this.w,28,0));
+    }else if(this.type==='vcc_node'){
+      this.w=40;this.h=40;
+      this.outputs.push(new Node(this,'out',this.w,20,0));
+      this.outputs[0].value=1;
+    }else if(this.type==='gnd_node'){
+      this.w=40;this.h=40;
+      this.outputs.push(new Node(this,'out',this.w,20,0));
+      this.outputs[0].value=0;
+    }
+  }
+  evaluate(){
+    const prev=this.outputs[0]?this.outputs[0].value:0;
+    if(this.type==='input_node'){this.outputs[0].value=this.state;}
+    else if(this.type==='clock_node'){this.outputs[0].value=this.state;}
+    else if(this.type==='output_node'){this.state=this.inputs[0]?this.inputs[0].value:0;}
+    else{
+      const a=this.inputs[0]?this.inputs[0].value:0;
+      const b=this.inputs[1]?this.inputs[1].value:0;
+      let r=0;
+      switch(this.type){
+        case'and_gate': r=a&b;break;case'or_gate':  r=a|b;break;
+        case'not_gate': r=a?0:1;break;case'buf_gate':r=a;break;
+        case'nand_gate':r=(a&b)?0:1;break;case'nor_gate': r=(a|b)?0:1;break;
+        case'xor_gate': r=a^b;break;case'xnor_gate':r=(a^b)?0:1;break;
+      }
+      this.outputs[0].value=r;
+    }
+    // Flash on state change
+    if(this.outputs[0]&&this.outputs[0].value!==prev)this.flashTimer=8;
+    if(this.inputs[0]&&this.type==='output_node'){
+      if(this.state!==(prev||0))this.flashTimer=8;
+    }
+  }
+  draw(){
+    const sx=this.x*camZ+camX, sy=this.y*camZ+camY;
+    const sw=this.w*camZ, sh=this.h*camZ;
+    const isIn=this.type==='input_node', isOut=this.type==='output_node', isClk=this.type==='clock_node';
+    const isSel=selected.has(this);
+    const fl=this.flashTimer>0?(this.flashTimer/8):0;
+    if(this.flashTimer>0)this.flashTimer--;
+
+    // Shadow glow
+    if(isIn&&this.state){ctx.shadowColor='#00e5ff';ctx.shadowBlur=18*camZ;}
+    else if(isOut&&this.state){ctx.shadowColor='#00e5ff';ctx.shadowBlur=24*camZ;}
+    else if(isClk&&this.state){ctx.shadowColor='#00ff88';ctx.shadowBlur=16*camZ;}
+    else if(fl>0){ctx.shadowColor='#7c4dff';ctx.shadowBlur=12*camZ*fl;}
+
+    // Fill
+    if(isIn)      ctx.fillStyle=this.state?'rgba(0,229,255,0.18)':'rgba(255,51,102,0.13)';
+    else if(isOut)ctx.fillStyle=this.state?'rgba(0,229,255,0.44)':'rgba(14,16,26,0.84)';
+    else if(isClk)ctx.fillStyle=this.state?'rgba(0,255,136,0.22)':'rgba(0,255,136,0.06)';
+    else          ctx.fillStyle=`rgba(14,16,26,${0.88+fl*0.05})`;
+
+    // Border
+    if(isSel)          ctx.strokeStyle='rgba(0,229,255,0.9)';
+    else if(isIn)      ctx.strokeStyle=this.state?'#00e5ff':'#ff3366';
+    else if(isOut)     ctx.strokeStyle=this.state?'#00e5ff':'rgba(255,255,255,0.12)';
+    else if(isClk)     ctx.strokeStyle=this.state?'#00ff88':'rgba(0,255,136,0.4)';
+    else               ctx.strokeStyle=fl>0?`rgba(124,77,255,${0.3+fl*0.5})`:'rgba(255,255,255,0.15)';
+
+    ctx.lineWidth=(isSel?2.5:2)*camZ;
+    ctx.beginPath();
+    if(typeof ctx.roundRect==='function')ctx.roundRect(sx,sy,sw,sh,10*camZ);
+    else ctx.rect(sx,sy,sw,sh);
+    ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+
+    // Selection highlight ring
+    if(isSel){
+      ctx.beginPath();
+      if(typeof ctx.roundRect==='function')ctx.roundRect(sx-3*camZ,sy-3*camZ,sw+6*camZ,sh+6*camZ,13*camZ);
+      else ctx.rect(sx-3*camZ,sy-3*camZ,sw+6*camZ,sh+6*camZ);
+      ctx.strokeStyle='rgba(0,229,255,0.3)';ctx.lineWidth=1*camZ;ctx.stroke();
+    }
+
+    // Label
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    const cx=sx+sw/2, cy=sy+sh/2;
+    if(isIn||isClk){
+      ctx.font=`bold ${20*camZ}px Outfit`;
+      ctx.fillStyle=isClk?(this.state?'#00ff88':'rgba(0,255,136,0.5)'):(this.state?'#00e5ff':'#ff3366');
+      ctx.fillText(this.state?'1':'0',cx,cy-6*camZ);
+      ctx.font=`${8*camZ}px Outfit`;ctx.fillStyle='rgba(255,255,255,0.28)';
+      ctx.fillText(isClk?'CLK':'CLICK',cx,cy+11*camZ);
+    }else if(isOut){
+      ctx.font=`bold ${20*camZ}px Outfit`;
+      ctx.fillStyle=this.state?'#00e5ff':'rgba(255,255,255,0.45)';
+      ctx.fillText(this.state?'1':'0',cx,cy-6*camZ);
+      ctx.font=`${8*camZ}px Outfit`;ctx.fillStyle='rgba(255,255,255,0.28)';
+      ctx.fillText('OUT',cx,cy+11*camZ);
+    }else{
+      ctx.font=`bold ${13*camZ}px Outfit`;ctx.fillStyle='#eef2f7';
+      ctx.fillText(this.label,cx,cy-3*camZ);
+      const info=GINFO[this.type];
+      if(info){ctx.font=`${7.5*camZ}px Outfit`;ctx.fillStyle='rgba(0,229,255,0.48)';
+        ctx.fillText(info.sym,cx,cy+11*camZ);}
+    }
+    this.inputs.forEach(n=>n.draw());
+    this.outputs.forEach(n=>n.draw());
+  }
+  hit(wx,wy){return wx>=this.x&&wx<=this.x+this.w&&wy>=this.y&&wy<=this.y+this.h;}
+}
+
+/* ══════════════════════════════════════════════════════════════════════════
+   IC DEFINITIONS  — pin-maps for all supported 7400-series packages
+   Each gate entry: { ins:[pinNums], out:pinNum, fn:fn(inputs)=>bit }
+   Power entries:   { vcc:pinNum, gnd:pinNum }
+══════════════════════════════════════════════════════════════════════════ */
+const IC_DEFS = {
+  ic_7408: {
+    label:'SN74LS08', series:'7408', desc:'Quad 2-Input AND', pins:14,
+    vcc:14, gnd:7,
+    gates:[
+      {ins:[1,2],  out:3,  fn:(a,b)=>a&b},
+      {ins:[4,5],  out:6,  fn:(a,b)=>a&b},
+      {ins:[10,9], out:8,  fn:(a,b)=>a&b},
+      {ins:[13,12],out:11, fn:(a,b)=>a&b},
+    ]
+  },
+  ic_7400: {
+    label:'SN74LS00', series:'7400', desc:'Quad 2-Input NAND', pins:14,
+    vcc:14, gnd:7,
+    gates:[
+      {ins:[1,2],  out:3,  fn:(a,b)=>(a&b)?0:1},
+      {ins:[4,5],  out:6,  fn:(a,b)=>(a&b)?0:1},
+      {ins:[10,9], out:8,  fn:(a,b)=>(a&b)?0:1},
+      {ins:[13,12],out:11, fn:(a,b)=>(a&b)?0:1},
+    ]
+  },
+  ic_7432: {
+    label:'SN74LS32', series:'7432', desc:'Quad 2-Input OR', pins:14,
+    vcc:14, gnd:7,
+    gates:[
+      {ins:[1,2],  out:3,  fn:(a,b)=>a|b},
+      {ins:[4,5],  out:6,  fn:(a,b)=>a|b},
+      {ins:[10,9], out:8,  fn:(a,b)=>a|b},
+      {ins:[13,12],out:11, fn:(a,b)=>a|b},
+    ]
+  },
+  ic_7486: {
+    label:'SN74LS86', series:'7486', desc:'Quad 2-Input XOR', pins:14,
+    vcc:14, gnd:7,
+    gates:[
+      {ins:[1,2],  out:3,  fn:(a,b)=>a^b},
+      {ins:[4,5],  out:6,  fn:(a,b)=>a^b},
+      {ins:[10,9], out:8,  fn:(a,b)=>a^b},
+      {ins:[13,12],out:11, fn:(a,b)=>a^b},
+    ]
+  },
+  ic_7404: {
+    label:'SN74LS04', series:'7404', desc:'Hex Inverter (NOT)', pins:14,
+    vcc:14, gnd:7,
+    gates:[
+      {ins:[1],  out:2,  fn:(a)=>a?0:1},
+      {ins:[3],  out:4,  fn:(a)=>a?0:1},
+      {ins:[5],  out:6,  fn:(a)=>a?0:1},
+      {ins:[9],  out:8,  fn:(a)=>a?0:1},
+      {ins:[11], out:10, fn:(a)=>a?0:1},
+      {ins:[13], out:12, fn:(a)=>a?0:1},
+    ]
+  },
+  ic_7402: {
+    label:'SN74LS02', series:'7402', desc:'Quad 2-Input NOR', pins:14,
+    vcc:14, gnd:7,
+    gates:[
+      {ins:[2,3],  out:1,  fn:(a,b)=>(a|b)?0:1},
+      {ins:[5,6],  out:4,  fn:(a,b)=>(a|b)?0:1},
+      {ins:[8,9],  out:10, fn:(a,b)=>(a|b)?0:1},
+      {ins:[11,12],out:13, fn:(a,b)=>(a|b)?0:1},
+    ]
+  },
+  ic_7483: {
+    label:'SN74LS83', series:'7483', desc:'4-Bit Binary Adder', pins:16,
+    vcc:16, gnd:8,
+    // Special: handled by custom evaluate
+    special:'adder4bit',
+    details: 'This chip takes two 4-bit binary inputs (A1-A4 and B1-B4) plus a Carry-In, and outputs their sum (S1-S4) and a Carry-Out. It is the heart of every CPU\'s arithmetic unit.',
+    ins_labels: ['A1','B1','A2','B2','A3','B3','A4','B4','Cin'],
+    outs_labels:['S1','S2','S3','S4','Cout'],
+    gates:[] // handled by special
+  },
+};
+
+/* ══════════════════════════════════════════════════════════════════════════
+   ICComp — represents a physical DIP IC package
+   Extends the component concept; integrates with existing comps[]/wires[]
+══════════════════════════════════════════════════════════════════════════ */
+class ICComp {
+  constructor(x, y, type) {
+    this.x = x; this.y = y; this.type = type;
+    this.def = IC_DEFS[type];
+    this.powered = false;
+    this.flashTimer = 0;
+    this.state = 0;
+    this.label = this.def ? this.def.label : type;
+
+    const pinCount = this.def ? this.def.pins : 14;
+    const pinsPerSide = Math.ceil(pinCount / 2);
+    this.PIN_PITCH = 24; // Increased pitch for easier wiring
+    this.PIN_H     = pinsPerSide * this.PIN_PITCH + 20;
+    this.w = 120; // Wider
+    this.h = this.PIN_H;
+
+    this.inputs  = [];
+    this.outputs = [];
+    this._buildPins();
+  }
+
+  _buildPins() {
+    const def = this.def;
+    if (!def) return;
+
+    const pinCount = def.pins;
+    const pinsPerSide = Math.ceil(pinCount / 2);
+    const pitch = this.PIN_PITCH;
+    const startY = 16;
+
+    /* Classify each pin number */
+    const inPins  = new Set();
+    const outPins = new Set();
+
+    if (def.special === 'adder4bit') {
+      // 9 inputs (A1-A4, B1-B4, Cin) + 5 outputs (S1-S4, Cout)
+      def.ins_labels.forEach((_, i) => inPins.add(i + 1));      // virtual pin ids 1-9
+      def.outs_labels.forEach((_, i) => outPins.add(i + 101));  // virtual ids 101-105
+    } else {
+      def.gates.forEach(g => {
+        g.ins.forEach(p => inPins.add(p));
+        outPins.add(g.out);
+      });
+    }
+
+    /* Bottom row: pins 1 to pinsPerSide (left side of DIP, bottom-up) */
+    /* Top row: pins pinCount down to pinsPerSide+1 (right side of DIP) */
+    // Physical DIP: bottom left = pin 1, going up; top right = pin 14, going down
+    if (def.special === 'adder4bit') {
+      // Simplified: inputs on left, outputs on right
+      def.ins_labels.forEach((lbl, i) => {
+        const py = startY + i * pitch;
+        const n = new Node(this, 'in', 0, py, i);
+        n.pinLabel = lbl; n.pinNum = i + 1;
+        this.inputs.push(n);
+      });
+      def.outs_labels.forEach((lbl, i) => {
+        const py = startY + i * pitch;
+        const n = new Node(this, 'out', this.w, py, i);
+        n.pinLabel = lbl; n.pinNum = i + 101;
+        this.outputs.push(n);
+      });
+      // VCC / GND special nodes (always fixed at top)
+      const vccN = new Node(this, 'in', this.w / 2, -10, 200);
+      vccN.pinLabel = 'VCC'; vccN.pinNum = def.vcc; vccN.isPwr = 'vcc';
+      this.inputs.push(vccN);
+      const gndN = new Node(this, 'in', this.w / 2, this.h + 10, 201);
+      gndN.pinLabel = 'GND'; gndN.pinNum = def.gnd; gndN.isPwr = 'gnd';
+      this.inputs.push(gndN);
+    } else {
+      // Standard 14/16-pin DIP layout
+      for (let p = 1; p <= pinCount; p++) {
+        const isLeft = p <= pinsPerSide;
+        const isVCC = p === def.vcc;
+        const isGND = p === def.gnd;
+        let py, px, idx;
+
+        if (isLeft) {
+          py = startY + (p - 1) * pitch;
+          px = 0;
+        } else {
+          py = startY + (pinCount - p) * pitch;
+          px = this.w;
+        }
+
+        if (isVCC) {
+          const n = new Node(this, 'in', this.w / 2, -10, 200);
+          n.pinLabel = 'VCC'; n.pinNum = p; n.isPwr = 'vcc'; n.r = 6;
+          this.inputs.push(n);
+        } else if (isGND) {
+          const n = new Node(this, 'in', this.w / 2, this.h + 10, 201);
+          n.pinLabel = 'GND'; n.pinNum = p; n.isPwr = 'gnd'; n.r = 6;
+          this.inputs.push(n);
+        } else if (outPins.has(p)) {
+          const i = this.outputs.length;
+          const n = new Node(this, 'out', px, py, i);
+          n.pinLabel = 'Y' + (i + 1); n.pinNum = p;
+          this.outputs.push(n);
+        } else if (inPins.has(p)) {
+          const i = this.inputs.filter(n => !n.isPwr).length;
+          const n = new Node(this, 'in', px, py, i);
+          n.pinLabel = 'A' + (i + 1); n.pinNum = p;
+          this.inputs.push(n);
+        }
+      }
+    }
+  }
+
+  _vccNode()  { return this.inputs.find(n => n.isPwr === 'vcc'); }
+  _gndNode()  { return this.inputs.find(n => n.isPwr === 'gnd'); }
+  _dataIns()  { return this.inputs.filter(n => !n.isPwr); }
+
+  evaluate() {
+    const vccN = this._vccNode();
+    const gndN = this._gndNode();
+    const vccConn = wires.some(w => w.to === vccN);
+    const gndConn = wires.some(w => w.to === gndN);
+    this.powered = vccConn && gndConn && (vccN.value === 1) && (gndN.value === 0);
+
+    if (!this.powered) {
+      // IC inactive: all outputs low
+      this.outputs.forEach(o => o.value = 0);
+      return;
+    }
+
+    const def = this.def;
+    if (!def) return;
+
+    if (def.special === 'adder4bit') {
+      const ins = this._dataIns();
+      const get = i => (ins[i] ? ins[i].value : 0);
+      // Inputs: A1,B1,A2,B2,A3,B3,A4,B4,Cin
+      const a1=get(0),b1=get(1),a2=get(2),b2=get(3);
+      const a3=get(4),b3=get(5),a4=get(6),b4=get(7),cin=get(8);
+      const A = (a4<<3)|(a3<<2)|(a2<<1)|a1;
+      const B = (b4<<3)|(b3<<2)|(b2<<1)|b1;
+      const sum = A + B + cin;
+      const S1=(sum>>0)&1, S2=(sum>>1)&1, S3=(sum>>2)&1, S4=(sum>>3)&1;
+      const C4=(sum>>4)&1;
+      if(this.outputs[0]) this.outputs[0].value=S1;
+      if(this.outputs[1]) this.outputs[1].value=S2;
+      if(this.outputs[2]) this.outputs[2].value=S3;
+      if(this.outputs[3]) this.outputs[3].value=S4;
+      if(this.outputs[4]) this.outputs[4].value=C4;
+    } else {
+      const dataIns = this._dataIns();
+      def.gates.forEach((g, gi) => {
+        const inVals = g.ins.map(pinNum => {
+          const n = dataIns.find(n => n.pinNum === pinNum);
+          return n ? n.value : 0;
+        });
+        const result = g.fn(...inVals);
+        const outNode = this.outputs.find(n => n.pinNum === g.out);
+        if (outNode) {
+          if (outNode.value !== result) this.flashTimer = 8;
+          outNode.value = result;
+        }
+      });
+    }
+    if (this.flashTimer > 0) this.flashTimer--;
+  }
+
+  draw() {
+    const sx = this.x * camZ + camX, sy = this.y * camZ + camY;
+    const sw = this.w * camZ, sh = this.h * camZ;
+    const isSel = selected.has(this);
+    const fl = this.flashTimer > 0 ? (this.flashTimer / 8) : 0;
+
+    // Premium Outer Glow
+    if (this.powered) { 
+      ctx.shadowColor = 'rgba(0,229,255,0.4)'; ctx.shadowBlur = 25 * camZ; 
+    } else if (isSel) { 
+      ctx.shadowColor = 'rgba(124,77,255,0.4)'; ctx.shadowBlur = 15 * camZ; 
+    }
+
+    // Body — black DIP package with Gradient
+    const grad = ctx.createLinearGradient(sx, sy, sx + sw, sy);
+    grad.addColorStop(0, '#0a0b10');
+    grad.addColorStop(0.5, '#161822');
+    grad.addColorStop(1, '#0a0b10');
+    ctx.fillStyle = grad;
+    
+    ctx.strokeStyle = isSel ? 'rgba(0,229,255,0.9)'
+                   : this.powered ? 'rgba(200,200,210,0.5)' : 'rgba(120,120,140,0.3)';
+    ctx.lineWidth = (isSel ? 3 : 2) * camZ;
+    ctx.beginPath();
+    if (typeof ctx.roundRect === 'function') ctx.roundRect(sx, sy, sw, sh, 8 * camZ);
+    else ctx.rect(sx, sy, sw, sh);
+    ctx.fill(); ctx.stroke(); ctx.shadowBlur = 0;
+
+    // Realistic Notch
+    ctx.beginPath();
+    ctx.arc(sx + sw / 2, sy, 8 * camZ, Math.PI, 0, false);
+    ctx.fillStyle = '#06070a';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+    ctx.stroke();
+
+    // Pin 1 dot
+    ctx.beginPath();
+    ctx.arc(sx + 10*camZ, sy + 10*camZ, 2*camZ, 0, Math.PI*2);
+    ctx.fillStyle = 'rgba(255,255,255,0.2)';
+    ctx.fill();
+
+    // Labels
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    const cx = sx + sw / 2, cy = sy + sh / 2;
+    
+    // Main SN Label
+    ctx.font = `900 ${Math.max(10, 14*camZ)}px Outfit`;
+    ctx.fillStyle = this.powered ? '#fff' : '#4a4e5e';
+    ctx.fillText(this.def ? this.def.label : this.type, cx, cy - 8 * camZ);
+    
+    // Description
+    ctx.font = `600 ${Math.max(7, 8.5*camZ)}px Outfit`;
+    ctx.fillStyle = this.powered ? 'rgba(0,229,255,0.8)' : 'rgba(100,110,130,0.6)';
+    ctx.fillText(this.def ? this.def.desc : '', cx, cy + 8 * camZ);
+
+    // Power Status
+    ctx.font = `bold ${Math.max(6, 7.5*camZ)}px Outfit`;
+    if (this.powered) {
+      ctx.fillStyle = '#00ff88';
+      ctx.fillText('⚡ SYSTEM ACTIVE', cx, cy + 22 * camZ);
+    } else {
+      ctx.fillStyle = '#ff3366';
+      ctx.fillText('⚠ POWER DISCONNECTED', cx, cy + 22 * camZ);
+    }
+
+    this._drawPinStubs(sx, sy, sw, sh);
+    this.inputs.forEach(n => n.draw());
+    this.outputs.forEach(n => n.draw());
+  }
+
+  _drawPinStubs(sx, sy, sw, sh) {
+    const stubLen = 8 * camZ;
+    ctx.lineWidth = 2 * camZ;
+
+    const drawStub = (nx, ny, side) => {
+      ctx.beginPath();
+      if (side === 'left')       { ctx.moveTo(nx, ny); ctx.lineTo(nx - stubLen, ny); }
+      else if (side === 'right') { ctx.moveTo(nx, ny); ctx.lineTo(nx + stubLen, ny); }
+      else if (side === 'top')   { ctx.moveTo(nx, ny); ctx.lineTo(nx, ny - stubLen); }
+      else if (side === 'bot')   { ctx.moveTo(nx, ny); ctx.lineTo(nx, ny + stubLen); }
+      ctx.strokeStyle = 'rgba(200,200,190,0.55)';
+      ctx.stroke();
+    };
+
+    // Left-side pins (inputs generally)
+    this.inputs.filter(n => !n.isPwr && n.ox === 0).forEach(n => {
+      const nx = n.wx() * camZ + camX, ny = n.wy() * camZ + camY;
+      drawStub(nx, ny, 'left');
+    });
+    // Right-side pins (outputs generally)
+    this.outputs.filter(n => n.ox === this.w).forEach(n => {
+      const nx = n.wx() * camZ + camX, ny = n.wy() * camZ + camY;
+      drawStub(nx, ny, 'right');
+    });
+    // VCC pin (top)
+    const vN = this._vccNode();
+    if (vN) {
+      const nx = vN.wx()*camZ+camX, ny = vN.wy()*camZ+camY;
+      drawStub(nx, ny, 'top');
+      ctx.font = `bold ${Math.max(5,6*camZ)}px Outfit`;
+      ctx.textAlign='center'; ctx.textBaseline='bottom';
+      ctx.fillStyle='rgba(255,80,80,0.75)';
+      ctx.fillText('VCC'+(this.def?`(${this.def.vcc})`:''), nx, ny - 8*camZ);
+    }
+    // GND pin (bottom)
+    const gN = this._gndNode();
+    if (gN) {
+      const nx = gN.wx()*camZ+camX, ny = gN.wy()*camZ+camY;
+      drawStub(nx, ny, 'bot');
+      ctx.font = `bold ${Math.max(5,6*camZ)}px Outfit`;
+      ctx.textAlign='center'; ctx.textBaseline='top';
+      ctx.fillStyle='rgba(80,200,80,0.75)';
+      ctx.fillText('GND'+(this.def?`(${this.def.gnd})`:''), nx, ny + 8*camZ);
+    }
+
+    // Draw pin-number labels on each data pin
+    if (camZ > 0.6) {
+      const allDataPins = [...this.inputs.filter(n=>!n.isPwr), ...this.outputs];
+      allDataPins.forEach(n => {
+        const nx = n.wx()*camZ+camX, ny = n.wy()*camZ+camY;
+        const isLeft = n.ox === 0;
+        ctx.font = `${Math.max(4,5.5*camZ)}px Outfit`;
+        ctx.textAlign = isLeft ? 'right' : 'left';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = n.type==='out'?'rgba(0,229,255,0.55)':'rgba(180,180,200,0.45)';
+        const label = (n.pinLabel||'') + (n.pinNum?` (${n.pinNum})`:'');
+        ctx.fillText(label, isLeft ? nx - 10*camZ : nx + 10*camZ, ny);
+      });
+    }
+  }
+
+  hit(wx, wy) {
+    return wx >= this.x && wx <= this.x + this.w &&
+           wy >= this.y && wy <= this.y + this.h;
+  }
+}
+
+/* ── Extend Comp.evaluate for VCC/GND node types ─────────────────────── */
+const _origEvaluate = Comp.prototype.evaluate;
+Comp.prototype.evaluate = function() {
+  if (this.type === 'vcc_node') {
+    this.state = 1;
+    if (this.outputs[0]) this.outputs[0].value = 1;
+    return;
+  }
+  if (this.type === 'gnd_node') {
+    this.state = 0;
+    if (this.outputs[0]) this.outputs[0].value = 0;
+    return;
+  }
+  _origEvaluate.call(this);
+};
+
+/* ── Extend Comp._initNodes for VCC/GND ──────────────────────────────── */
+const _origInit = Comp.prototype._initNodes;
+Comp.prototype._initNodes = function() {
+  if (this.type === 'vcc_node') {
+    this.w = 52; this.h = 44;
+    this.outputs.push(new Node(this, 'out', this.w, 22, 0));
+    return;
+  }
+  if (this.type === 'gnd_node') {
+    this.w = 52; this.h = 44;
+    this.outputs.push(new Node(this, 'out', this.w, 22, 0));
+    return;
+  }
+  _origInit.call(this);
+};
+
+/* ── Extend Comp.draw for VCC/GND visual ─────────────────────────────── */
+const _origDraw = Comp.prototype.draw;
+Comp.prototype.draw = function() {
+  if (this.type === 'vcc_node' || this.type === 'gnd_node') {
+    const isVcc = this.type === 'vcc_node';
+    const sx = this.x*camZ+camX, sy = this.y*camZ+camY;
+    const sw = this.w*camZ, sh = this.h*camZ;
+    const isSel = selected.has(this);
+    ctx.shadowColor = isVcc ? '#ff6060' : '#50c850';
+    ctx.shadowBlur = 10*camZ;
+    ctx.fillStyle = isVcc ? 'rgba(255,60,60,0.12)' : 'rgba(80,200,80,0.12)';
+    ctx.strokeStyle = isSel ? 'rgba(0,229,255,0.9)'
+                            : isVcc ? 'rgba(255,80,80,0.6)' : 'rgba(80,200,80,0.6)';
+    ctx.lineWidth = (isSel ? 2.5 : 1.8)*camZ;
+    ctx.beginPath();
+    if (typeof ctx.roundRect==='function') ctx.roundRect(sx,sy,sw,sh,8*camZ);
+    else ctx.rect(sx,sy,sw,sh);
+    ctx.fill(); ctx.stroke(); ctx.shadowBlur=0;
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    const cx=sx+sw/2, cy=sy+sh/2;
+    ctx.font=`bold ${13*camZ}px Outfit`;
+    ctx.fillStyle = isVcc ? '#ff8080' : '#60d860';
+    ctx.fillText(isVcc ? '+5V' : 'GND', cx, cy-4*camZ);
+    ctx.font=`${7.5*camZ}px Outfit`;
+    ctx.fillStyle='rgba(255,255,255,0.3)';
+    ctx.fillText(isVcc ? 'VCC' : '⏚ 0V', cx, cy+9*camZ);
+    this.outputs.forEach(n=>n.draw());
+    return;
+  }
+  _origDraw.call(this);
+};
+
+/* ─────────────────────────────────────────────────────────────────────── */
+
+/* ── SIMULATION ──────────────────────────────────────────────────────────── */
+function simPass(){
+  comps.forEach(c=>c.evaluate());
+  wires.forEach(w=>{w.value=w.from.value;w.to.value=w.from.value;});
+}
+function simulate(){for(let i=0;i<16;i++)simPass();}
+function simSilent(){for(let i=0;i<16;i++)simPass();}
+
+/* ── OSCILLOSCOPE ────────────────────────────────────────────────────────── */
+function pushOsc(){
+  const outs=comps.filter(c=>c.type==='output_node');
+  oscBuffer.push(outs.length?outs[0].state:0);
+  if(oscBuffer.length>OSC_LEN)oscBuffer.shift();
+  drawOsc();
+}
+function drawOsc(){
+  const c=document.getElementById('osc-canvas');
+  const o=c.getContext('2d');
+  const W=c.width,H=c.height;
+  o.clearRect(0,0,W,H);
+  // Grid lines
+  o.strokeStyle='rgba(0,229,255,0.07)';o.lineWidth=1;
+  for(let y=0;y<H;y+=H/4){o.beginPath();o.moveTo(0,y);o.lineTo(W,y);o.stroke();}
+  if(oscBuffer.length<2)return;
+  o.strokeStyle='#00e5ff';o.lineWidth=1.8;
+  o.shadowColor='#00e5ff';o.shadowBlur=4;
+  o.beginPath();
+  const step=W/(OSC_LEN-1);
+  oscBuffer.forEach((v,i)=>{
+    const x=i*step, y=v?H*0.15:H*0.82;
+    if(i===0)o.moveTo(x,y);
+    else{
+      const px=(i-1)*step,py=oscBuffer[i-1]?H*0.15:H*0.82;
+      if(v!==oscBuffer[i-1]){o.lineTo(px,y);}
+      o.lineTo(x,y);
+    }
+  });
+  o.stroke();o.shadowBlur=0;
+}
+
+/* ── COMPLEXITY ANALYSIS ─────────────────────────────────────────────────── */
+function updateComplexity(){
+  const gates=comps.filter(c=>c.type.endsWith('_gate'));
+  const ins=comps.filter(c=>c.type==='input_node'||c.type==='clock_node');
+  const outs=comps.filter(c=>c.type==='output_node');
+  // Fan-out: count how many wires leave each output node
+  let maxFanout=0;
+  [...comps].forEach(c=>{
+    c.outputs.forEach(n=>{
+      const f=wires.filter(w=>w.from===n).length;
+      if(f>maxFanout)maxFanout=f;
+    });
+  });
+  // Depth: BFS from outputs back to inputs
+  let depth=0;
+  function getDepth(node,visited=new Set()){
+    if(visited.has(node))return 0;visited.add(node);
+    const inWires=wires.filter(w=>w.to===node);
+    if(!inWires.length)return 0;
+    return 1+Math.max(...inWires.map(w=>getDepth(w.from,new Set(visited))));
+  }
+  outs.forEach(c=>{const d=getDepth(c.inputs[0]);if(d>depth)depth=d;});
+  document.getElementById('cx-gates').textContent=gates.length;
+  document.getElementById('cx-depth').textContent=depth||0;
+  document.getElementById('cx-fanout').textContent=maxFanout;
+  document.getElementById('cx-ins').textContent=ins.length;
+  document.getElementById('cx-outs').textContent=outs.length;
+}
+
+/* ── PANEL UPDATE ────────────────────────────────────────────────────────── */
+function updatePanel(){
+  if(examMode)return;
+  document.getElementById('st-gates').textContent=comps.length;
+  document.getElementById('st-wires').textContent=wires.length;
+  const outs=comps.filter(c=>c.type==='output_node');
+  const sigEl=document.getElementById('st-out');
+  if(!outs.length){sigEl.textContent='—';sigEl.style.color='var(--muted)';}
+  else{sigEl.textContent=outs[0].state?'1':'0';
+    sigEl.style.color=outs[0].state?'var(--acc)':'var(--danger)';}
+
+  const ins=comps.filter(c=>c.type==='input_node').sort((a,b)=>a.y-b.y);
+  const tds=['tt00','tt01','tt10','tt11'];
+  const rows=['ttr0','ttr1','ttr2','ttr3'];
+  const pats=[[0,0],[0,1],[1,0],[1,1]];
+  if(ins.length>=2&&outs.length>=1){
+    const sa=ins[0].state,sb=ins[1].state;
+    const res=pats.map(([a,b])=>{ins[0].state=a;ins[1].state=b;simSilent();return outs[0].state;});
+    ins[0].state=sa;ins[1].state=sb;simSilent();
+    const actIdx=pats.findIndex(([a,b])=>a===sa&&b===sb);
+    res.forEach((v,i)=>{
+      const td=document.getElementById(tds[i]);
+      td.textContent=v;td.className=v?'tv1':'tv0';
+      document.getElementById(rows[i]).classList.toggle('ar',i===actIdx);
+    });
+    document.getElementById('bexpr').textContent=EXPR_MAP[res.join('')]||'Y = f(A,B)';
+  }else{
+    tds.forEach(id=>{const td=document.getElementById(id);td.textContent='—';td.className='';});
+    rows.forEach(id=>document.getElementById(id).classList.remove('ar'));
+    document.getElementById('bexpr').textContent='—';
+  }
+  // IC Selection Info
+  const selArray = Array.from(selected);
+  const icBox = document.getElementById('ginfo');
+  if(selArray.length === 1 && selArray[0] instanceof ICComp){
+    const ic = selArray[0];
+    const def = ic.def;
+    document.getElementById('ginfo-title').innerHTML = `
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div style="width:12px;height:24px;background:#1a1d2e;border:1px solid var(--acc);border-radius:2px;position:relative;">
+          <div style="position:absolute;top:2px;left:2px;width:3px;height:3px;background:var(--acc);border-radius:50%;"></div>
+        </div>
+        <span style="color:#00ff88;font-weight:800;letter-spacing:0.5px;">${def.label}</span>
+      </div>`;
+    let html = `<div style="font-size:0.78rem;margin:0.6rem 0;color:rgba(255,255,255,0.7);line-height:1.4;">${def.desc}</div>`;
+    html += `<div style="background:rgba(255,255,255,0.03);padding:0.6rem;border-radius:6px;border:1px solid rgba(255,255,255,0.05);">`;
+    html += `<div style="color:#a07cff;font-weight:700;margin-bottom:0.4rem;font-size:0.7rem;text-transform:uppercase;">Live Pin Mapping:</div>`;
+    html += `<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;font-size:0.68rem;color:rgba(255,255,255,0.5)">`;
+    
+    // Sort pins for logical display
+    const allNodes = [...ic.inputs, ...ic.outputs].sort((a,b)=>a.pinNum - b.pinNum);
+    allNodes.forEach(n => {
+      const color = n.isPwr ? '#ffaa00' : (n.type==='out'?'#00e5ff':'#fff');
+      html += `<div style="display:flex;gap:4px;">
+        <span style="color:rgba(255,255,255,0.25)">${n.pinNum}.</span>
+        <span style="color:${color};font-weight:600">${n.pinLabel}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+    if(def.details) html += `<div style="margin-top:0.8rem;font-size:0.72rem;line-height:1.5;color:var(--acc);opacity:0.9;">${def.details}</div>`;
+    document.getElementById('ginfo-text').innerHTML = html;
+    icBox.classList.add('on');
+  } else if(!selArray.length || !(selArray[0] instanceof ICComp)) {
+    icBox.classList.remove('on');
+  }
+
+  updateComplexity();
+  pushOsc();
+}
+
+/* ── GO (simulate + update) ─────────────────────────────────────────────── */
+function go(){simulate();updatePanel();}
+
+/* ── UNDO / REDO ─────────────────────────────────────────────────────────── */
+function saveUndo(){
+  const state=JSON.stringify(exportCircuit());
+  undoStack.push(state);if(undoStack.length>MAX_UNDO)undoStack.shift();
+  redoStack=[];
+}
+function undo(){
+  if(!undoStack.length){toast('Nothing to undo');return;}
+  redoStack.push(JSON.stringify(exportCircuit()));
+  importCircuit(JSON.parse(undoStack.pop()));
+  toast('↩ Undone');
+}
+function redo(){
+  if(!redoStack.length){toast('Nothing to redo');return;}
+  undoStack.push(JSON.stringify(exportCircuit()));
+  importCircuit(JSON.parse(redoStack.pop()));
+  toast('↪ Redone');
+}
+
+/* ── EXPORT / IMPORT ─────────────────────────────────────────────────────── */
+function exportCircuit(){
+  const compData=comps.map(c=>({id:c._id,type:c.type,x:c.x,y:c.y,state:c.state}));
+  const wireData=wires.map(w=>({
+    fromId:w.from.parent._id,fromIdx:w.from.idx,fromType:w.from.type,
+    toId:w.to.parent._id,toIdx:w.to.idx,toType:w.to.type
+  }));
+  return{comps:compData,wires:wireData,camX,camY,camZ};
+}
+let _idCtr=1;
+function importCircuit(data){
+  comps=[];wires=[];selected.clear();
+  if(data.camX!==undefined){camX=data.camX;camY=data.camY;camZ=data.camZ||1;}
+  const map={};
+  (data.comps||[]).forEach(d=>{
+    const c=d.type.startsWith('ic_')?new ICComp(d.x,d.y,d.type):new Comp(d.x,d.y,d.type);
+    c.state=d.state||0;c._id=d.id;_idCtr=Math.max(_idCtr,d.id+1);
+    map[d.id]=c;comps.push(c);
+  });
+  (data.wires||[]).forEach(d=>{
+    const fc=map[d.fromId],tc=map[d.toId];if(!fc||!tc)return;
+    const fn=d.fromType==='out'?fc.outputs.find(n=>n.idx===d.fromIdx):fc.inputs.find(n=>n.idx===d.fromIdx);
+    const tn=d.toType==='in'?tc.inputs.find(n=>n.idx===d.toIdx):tc.outputs.find(n=>n.idx===d.toIdx);
+    if(fn&&tn)wires.push(new Wire(fn,tn));
+  });
+  go();
+}
+function addComp(type,x,y){
+  saveUndo();
+  const c=type.startsWith('ic_')?new ICComp(snap(x),snap(y),type):new Comp(snap(x),snap(y),type);
+  c._id=_idCtr++;comps.push(c);go();
+  return c;
+}
+
+/* ── GRID & RENDER ───────────────────────────────────────────────────────── */
+function drawGrid(){
+  const step=SNAP*camZ;
+  ctx.fillStyle=lightTheme?'rgba(0,0,0,0.06)':'rgba(50,56,80,0.45)';
+  const ox=((camX%step)+step)%step, oy=((camY%step)+step)%step;
+  for(let x=ox-step;x<cv.width+step;x+=step)
+    for(let y=oy-step;y<cv.height+step;y+=step){
+      ctx.beginPath();ctx.arc(x,y,0.9,0,Math.PI*2);ctx.fill();
+    }
+}
+
+// Particles
+function addParticles(wx,wy){
+  for(let i=0;i<4;i++){
+    particles.push({x:wx,y:wy,vx:(Math.random()-0.5)*3,vy:(Math.random()-0.5)*3,life:18,maxLife:18});
+  }
+}
+function drawParticles(){
+  particles=particles.filter(p=>{
+    p.x+=p.vx;p.y+=p.vy;p.life--;
+    if(p.life<=0)return false;
+    const sx=p.x*camZ+camX,sy=p.y*camZ+camY;
+    const a=p.life/p.maxLife;
+    ctx.beginPath();ctx.arc(sx,sy,2.5*a,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,229,255,${a})`;ctx.fill();
+    return true;
+  });
+}
+
+function render(){
+  if(!cv.width||!cv.height)resizeCv();
+  ctx.clearRect(0,0,cv.width,cv.height);
+  drawGrid();
+  wires.forEach(w=>w.draw());
+  comps.forEach(c=>c.draw());
+  drawParticles();
+  // In-progress wire
+  if(link){
+    const sx=link.wx()*camZ+camX,sy=link.wy()*camZ+camY;
+    const span=Math.abs(mx-sx),cp=Math.max(50,span*0.45);
+    ctx.beginPath();ctx.moveTo(sx,sy);
+    ctx.bezierCurveTo(sx+cp,sy,mx-cp,my,mx,my);
+    ctx.strokeStyle='rgba(0,229,255,0.42)';ctx.lineWidth=2;
+    ctx.setLineDash([6,4]);ctx.stroke();ctx.setLineDash([]);
+  }
+  // Rubber-band selection
+  if(selBox){
+    const b=selBox;
+    const sx=b.x*camZ+camX,sy=b.y*camZ+camY,sw=b.w*camZ,sh=b.h*camZ;
+    ctx.strokeStyle='rgba(0,229,255,0.55)';ctx.lineWidth=1.5;
+    ctx.setLineDash([5,3]);ctx.strokeRect(sx,sy,sw,sh);ctx.setLineDash([]);
+    ctx.fillStyle='rgba(0,229,255,0.04)';ctx.fillRect(sx,sy,sw,sh);
+  }
+  requestAnimationFrame(render);
+}
+render();
+
+/* ── HIT TEST ────────────────────────────────────────────────────────────── */
+function nodeAt(wx,wy){
+  for(const c of comps)
+    for(const n of[...c.inputs,...c.outputs]){
+      const dx=n.wx()-wx,dy=n.wy()-wy;
+      if(dx*dx+dy*dy<=(n.r+9)*(n.r+9)/camZ/camZ)return n;
+    }
+  return null;
+}
+function compAt(wx,wy){
+  for(let i=comps.length-1;i>=0;i--)if(comps[i].hit(wx,wy))return comps[i];
+  return null;
+}
+
+/* ── MOUSE / TOUCH EVENTS ────────────────────────────────────────────────── */
+let selBoxStart=null;
+let multiDragOff=[];
+
+function mkMouseEvt(type, e, t){
+  return new MouseEvent(type, {
+    bubbles: true, cancelable: true,
+    clientX: t.clientX, clientY: t.clientY, button: 0
+  });
+}
+
+cv.addEventListener('touchstart', e=>{
+  if(e.touches.length===1){
+    e.preventDefault();
+    cv.dispatchEvent(mkMouseEvt('mousedown', e, e.touches[0]));
+  }
+}, {passive:false});
+
+cv.addEventListener('touchmove', e=>{
+  if(e.touches.length===1){
+    e.preventDefault();
+    cv.dispatchEvent(mkMouseEvt('mousemove', e, e.touches[0]));
+  }
+}, {passive:false});
+
+cv.addEventListener('touchend', e=>{
+  e.preventDefault();
+  const r=cv.getBoundingClientRect();
+  const me=new MouseEvent('mouseup', {
+    bubbles: true, cancelable: true,
+    clientX: mx+r.left, clientY: my+r.top, button: 0
+  });
+  cv.dispatchEvent(me);
+}, {passive:false});
+
+cv.addEventListener('mousedown',e=>{
+  const r=cv.getBoundingClientRect();
+  const sx=e.clientX-r.left,sy=e.clientY-r.top;
+  const w=toWorld(sx,sy);
+
+  // Middle-click: pan
+  if(e.button===1){isPanning=true;panStart={x:sx,y:sy};panOrigin={x:camX,y:camY};e.preventDefault();return;}
+  if(e.button!==0)return;
+
+  const n=nodeAt(w.x,w.y);
+  if(n){link=n;return;}
+
+  const c=compAt(w.x,w.y);
+  if(c){
+    if(c.type==='input_node'){
+      saveUndo();c.state^=1;
+      // Spark particles at output node
+      if(c.outputs[0])addParticles(c.outputs[0].wx(),c.outputs[0].wy());
+      go();return;
+    }
+    if(c instanceof ICComp){
+       // No toggle for IC body
+    }
+    if(e.shiftKey){
+      if(selected.has(c))selected.delete(c);else selected.add(c);
+    }else{
+      if(!selected.has(c)){selected.clear();selected.add(c);}
+    }
+    // Setup multi-drag
+    drag=c;
+    multiDragOff=Array.from(selected).map(s=>({c:s,dx:w.x-s.x,dy:w.y-s.y}));
+    // Bring to front
+    comps=comps.filter(x=>!selected.has(x));
+    comps.push(...Array.from(selected));
+    return;
+  }
+
+  // Start rubber-band
+  if(!e.shiftKey)selected.clear();
+  selBoxStart={x:w.x,y:w.y};
+  selBox={x:w.x,y:w.y,w:0,h:0};
+});
+
+cv.addEventListener('mousemove',e=>{
+  const r=cv.getBoundingClientRect();
+  const sx=e.clientX-r.left,sy=e.clientY-r.top;
+  mx=sx;my=sy;
+  const w=toWorld(sx,sy);
+
+  if(isPanning){
+    camX=panOrigin.x+(sx-panStart.x);
+    camY=panOrigin.y+(sy-panStart.y);
+    return;
+  }
+
+  // Node hover tracking
+  let hoveredNode = nodeAt(w.x, w.y);
+  comps.forEach(c => {
+    [...c.inputs, ...c.outputs].forEach(n => {
+      n.hover = (n === hoveredNode);
+    });
+  });
+
+  if(drag){
+    saveUndo(); // Will be noisy; throttle using a flag
+    multiDragOff.forEach(({c,dx,dy})=>{
+      c.x=snap(w.x-dx);c.y=snap(w.y-dy);
+    });
+    go();return;
+  }
+  if(selBoxStart){
+    selBox={
+      x:Math.min(selBoxStart.x,w.x),y:Math.min(selBoxStart.y,w.y),
+      w:Math.abs(w.x-selBoxStart.x),h:Math.abs(w.y-selBoxStart.y)
+    };
+    // Update selection
+    comps.forEach(c=>{
+      const inside=c.x>=selBox.x&&c.x+c.w<=selBox.x+selBox.w&&
+                   c.y>=selBox.y&&c.y+c.h<=selBox.y+selBox.h;
+      if(inside)selected.add(c);else if(!e.shiftKey)selected.delete(c);
+    });
+    return;
+  }
+  // Gate hover info
+  if(!examMode){
+    const hc=compAt(w.x,w.y);
+    const box=document.getElementById('ginfo');
+    if(hc){
+      const info=GINFO[hc.type];
+      if(info){
+        document.getElementById('ginfo-title').textContent=hc.label+' — '+info.sym;
+        document.getElementById('ginfo-text').textContent=info.desc;
+        box.classList.add('on');
+      }
+    }else box.classList.remove('on');
+  }
+});
+
+cv.addEventListener('mouseup',e=>{
+  if(isPanning){isPanning=false;return;}
+  if(link){
+    const r=cv.getBoundingClientRect();
+    const w=toWorld(e.clientX-r.left,e.clientY-r.top);
+    const t=nodeAt(w.x,w.y);
+    if(t&&t!==link&&t.type!==link.type&&t.parent!==link.parent){
+      saveUndo();
+      const from=link.type==='out'?link:t;
+      const to  =link.type==='in' ?link:t;
+      wires=wires.filter(w=>w.to!==to);
+      wires.push(new Wire(from,to));
+      go();toast('Wire connected ✓');
+      addParticles(to.wx(),to.wy());
+    }
+    link=null;
+  }
+  if(selBox){selBox=null;selBoxStart=null;}
+  drag=null;multiDragOff=[];
+});
+
+cv.addEventListener('mouseleave',()=>{drag=null;isPanning=false;});
+
+// Scroll to zoom
+cv.addEventListener('wheel',e=>{
+  e.preventDefault();
+  const r=cv.getBoundingClientRect();
+  const sx=e.clientX-r.left,sy=e.clientY-r.top;
+  const zf=e.deltaY<0?1.1:0.91;
+  const newZ=Math.max(0.2,Math.min(3,camZ*zf));
+  // Zoom toward cursor
+  camX=sx-(sx-camX)*(newZ/camZ);
+  camY=sy-(sy-camY)*(newZ/camZ);
+  camZ=newZ;
+  document.getElementById('zoom-lbl').textContent=Math.round(camZ*100)+'%';
+},{passive:false});
+
+// Right-click delete
+cv.addEventListener('contextmenu',e=>{
+  e.preventDefault();
+  const r=cv.getBoundingClientRect();
+  const w=toWorld(e.clientX-r.left,e.clientY-r.top);
+  // Delete component
+  for(let i=comps.length-1;i>=0;i--){
+    if(!comps[i].hit(w.x,w.y))continue;
+    saveUndo();
+    const rm=comps.splice(i,1)[0];
+    const allN=[...rm.inputs,...rm.outputs];
+    wires=wires.filter(w=>!allN.includes(w.from)&&!allN.includes(w.to));
+    selected.delete(rm);go();toast('Deleted ✓');return;
+  }
+  // Delete nearest wire
+  let best=null,bestD=40/camZ;
+  wires.forEach(wr=>{
+    const m=wr.mid();
+    const d=Math.hypot(m.x-w.x,m.y-w.y);
+    const d1=Math.hypot(wr.from.wx()-w.x,wr.from.wy()-w.y);
+    const d2=Math.hypot(wr.to.wx()-w.x,wr.to.wy()-w.y);
+    const minD=Math.min(d, d1/3, d2/3); // favor clicking closer to midpoint
+    if(minD<bestD){bestD=minD;best=wr;}
+  });
+  if(best){saveUndo();wires=wires.filter(x=>x!==best);go();toast('Wire removed ✓');}
+});
+
+/* ── KEYBOARD ────────────────────────────────────────────────────────────── */
+document.addEventListener('keydown',e=>{
+  const tag=document.activeElement.tagName;
+  if(tag==='TEXTAREA'||tag==='INPUT')return;
+  if(e.key==='Delete'||e.key==='Backspace'){
+    if(!selected.size)return;
+    saveUndo();
+    selected.forEach(c=>{
+      comps=comps.filter(x=>x!==c);
+      const allN=[...c.inputs,...c.outputs];
+      wires=wires.filter(w=>!allN.includes(w.from)&&!allN.includes(w.to));
+    });
+    selected.clear();go();toast('Deleted');
+  }
+  if(e.ctrlKey&&e.key==='z'){e.preventDefault();undo();}
+  if(e.ctrlKey&&e.key==='y'){e.preventDefault();redo();}
+  if(e.ctrlKey&&e.key==='a'){e.preventDefault();selected=new Set(comps);toast('All selected');}
+  if(e.ctrlKey&&e.key==='c'){
+    e.preventDefault();
+    clipboard=Array.from(selected).map(c=>({type:c.type,x:c.x,y:c.y,state:c.state}));
+    toast(`Copied ${clipboard.length} component(s)`);
+  }
+  if(e.ctrlKey&&e.key==='v'){
+    e.preventDefault();
+    if(!clipboard.length)return;
+    saveUndo();selected.clear();
+    clipboard.forEach(d=>{const c=new Comp(d.x+40,d.y+40,d.type);c._id=_idCtr++;c.state=d.state;comps.push(c);selected.add(c);});
+    go();toast(`Pasted ${clipboard.length} component(s)`);
+  }
+  if(e.ctrlKey&&e.key==='s'){e.preventDefault();openExport();}
+  if(e.key==='Escape'){link=null;selected.clear();selBox=null;}
+  if(e.key==='g'||e.key==='G'){toggleSnap();}
+  if(e.key==='f'||e.key==='F'){fitView();}
+  if(e.key===' '){
+    e.preventDefault();
+    selected.forEach(c=>{if(c.type==='input_node'){saveUndo();c.state^=1;}});
+    if(selected.size)go();
+  }
+});
+
+/* ── FIT VIEW ────────────────────────────────────────────────────────────── */
+function fitView(){
+  if(!comps.length){camX=0;camY=0;camZ=1;return;}
+  let minX=Infinity,minY=Infinity,maxX=-Infinity,maxY=-Infinity;
+  comps.forEach(c=>{minX=Math.min(minX,c.x);minY=Math.min(minY,c.y);
+    maxX=Math.max(maxX,c.x+c.w);maxY=Math.max(maxY,c.y+c.h);});
+  const pw=cv.width,ph=cv.height;
+  const cw=maxX-minX+80,ch=maxY-minY+80;
+  camZ=Math.min(0.98*pw/cw,0.98*ph/ch,2);
+  camX=(pw-cw*camZ)/2-minX*camZ+40*camZ;
+  camY=(ph-ch*camZ)/2-minY*camZ+40*camZ;
+  document.getElementById('zoom-lbl').textContent=Math.round(camZ*100)+'%';
+  toast('Fit view ✓');
+}
+
+/* ── TOGGLE SNAP ─────────────────────────────────────────────────────────── */
+function toggleSnap(){
+  snapOn=!snapOn;
+  document.getElementById('cb-grid').classList.toggle('active-btn',snapOn);
+  toast('Snap '+(snapOn?'on':'off'));
+}
+
+/* ── AUTO LAYOUT ─────────────────────────────────────────────────────────── */
+function autoLayout(){
+  if(!comps.length){toast('No components');return;}
+  saveUndo();
+  const cols=5,colW=120,rowH=95,startX=60,startY=60;
+  comps.forEach((c,i)=>{c.x=startX+(i%cols)*colW;c.y=startY+Math.floor(i/cols)*rowH;});
+  go();fitView();toast('Layout applied ✓');
+}
+
+/* ── CLOCK ───────────────────────────────────────────────────────────────── */
+function startClock(){
+  stopClock();
+  clockRunning=true;
+  document.getElementById('cb-clk').textContent='⏸ Clock';
+  document.getElementById('cb-clk').classList.add('active-btn');
+  function tick(){
+    if(!clockRunning)return;
+    comps.filter(c=>c.type==='clock_node').forEach(c=>c.state^=1);
+    go();
+    clockTimer=setTimeout(tick,1000/clockHz);
+  }
+  tick();
+}
+function stopClock(){
+  clockRunning=false;clearTimeout(clockTimer);
+  document.getElementById('cb-clk').textContent='⏵ Clock';
+  document.getElementById('cb-clk').classList.remove('active-btn');
+}
+document.getElementById('cb-clk').addEventListener('click',()=>{
+  if(clockRunning)stopClock();else startClock();
+});
+document.getElementById('clk-speed').addEventListener('input',function(){
+  clockHz=parseInt(this.value);
+  document.getElementById('clk-val').textContent=clockHz+' Hz';
+  if(clockRunning){stopClock();startClock();}
+});
+
+document.getElementById('cb-clear').addEventListener('click',()=>{
+  saveUndo();stopClock();comps=[];wires=[];selected.clear();go();toast('Canvas cleared');
+});
+document.getElementById('cb-undo').addEventListener('click',undo);
+document.getElementById('cb-redo').addEventListener('click',redo);
+document.getElementById('cb-fit').addEventListener('click',fitView);
+document.getElementById('cb-grid').addEventListener('click',toggleSnap);
+document.getElementById('cb-layout').addEventListener('click',autoLayout);
+
+document.getElementById('cb-del').addEventListener('click',()=>{
+  if(!selected.size){toast('Select an item to delete');return;}
+  saveUndo();
+  selected.forEach(c=>{
+    comps=comps.filter(x=>x!==c);
+    const allN=[...c.inputs,...c.outputs];
+    wires=wires.filter(w=>!allN.includes(w.from)&&!allN.includes(w.to));
+  });
+  selected.clear();go();toast('Deleted');
+});
+
+// Zoom Controls
+document.getElementById('btn-zin').addEventListener('click',()=>{
+  const newZ=Math.min(3,camZ*1.2);
+  const cx = cv.width/2, cy = cv.height/2;
+  camX=cx-(cx-camX)*(newZ/camZ); camY=cy-(cy-camY)*(newZ/camZ); camZ=newZ;
+  document.getElementById('zoom-lbl').textContent=Math.round(camZ*100)+'%';
+  render();
+});
+document.getElementById('btn-zout').addEventListener('click',()=>{
+  const newZ=Math.max(0.2,camZ/1.2);
+  const cx = cv.width/2, cy = cv.height/2;
+  camX=cx-(cx-camX)*(newZ/camZ); camY=cy-(cy-camY)*(newZ/camZ); camZ=newZ;
+  document.getElementById('zoom-lbl').textContent=Math.round(camZ*100)+'%';
+  render();
+});
+
+// PNG export with watermark
+document.getElementById('cb-png').addEventListener('click',()=>{
+  ctx.save();
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.font='bold 11px Outfit';ctx.fillStyle='rgba(0,229,255,0.45)';
+  ctx.textAlign='right';
+  ctx.fillText('M. Sameer Khan · BS Physics 4th Sem',cv.width-12,cv.height-10);
+  ctx.restore();
+  const a=document.createElement('a');a.download='msameer_circuit.png';
+  a.href=cv.toDataURL('image/png');a.click();
+  toast('PNG saved 📷');
+});
+
+/* ── DRAG & DROP & TAP TO ADD ────────────────────────────────────────────── */
+document.querySelectorAll('.draggable, .ic-draggable, .pwr-draggable').forEach(d=>{
+  d.addEventListener('dragstart',e=>e.dataTransfer.setData('text/plain',d.dataset.type));
+  // Tap to add on mobile (or desktop)
+  d.addEventListener('click', e=>{
+    const type = d.dataset.type;
+    if(!type) return;
+    const wx = (cv.width/2 - camX)/camZ;
+    const wy = (cv.height/2 - camY)/camZ;
+    addComp(type, wx-28, wy-28);
+    const label = type.startsWith('ic_')?type.substring(3).toUpperCase():type.replace('_gate','').replace('_node','').toUpperCase();
+    toast(label+' added');
+  });
+});
+const simArea=document.getElementById('sim-area');
+simArea.addEventListener('dragover',e=>e.preventDefault());
+simArea.addEventListener('drop',e=>{
+  e.preventDefault();
+  const type=e.dataTransfer.getData('text/plain');if(!type)return;
+  const r=cv.getBoundingClientRect();
+  const w=toWorld(e.clientX-r.left,e.clientY-r.top);
+  addComp(type,w.x-28,w.y-28);
+  toast(type.replace('_gate','').replace('_node','').toUpperCase()+' added');
+});
+
+/* ── THEME ───────────────────────────────────────────────────────────────── */
+document.getElementById('btn-theme').addEventListener('click',function(){
+  lightTheme=!lightTheme;document.body.classList.toggle('light',lightTheme);
+  this.textContent=lightTheme?'🌞':'🌙';toast(lightTheme?'Light mode':'Dark mode');
+});
+
+/* ── MODE SWITCH ─────────────────────────────────────────────────────────── */
+function setMode(exam){
+  examMode=exam;
+  document.getElementById('nb-sand').classList.toggle('on',!exam);
+  document.getElementById('nb-exam').classList.toggle('on',exam);
+  document.getElementById('ctx-sand').classList.toggle('on',!exam);
+  document.getElementById('ctx-exam').classList.toggle('on',exam);
+  document.getElementById('ginfo').classList.remove('on');
+}
+document.getElementById('nb-sand').addEventListener('click',()=>setMode(false));
+document.getElementById('nb-exam').addEventListener('click',()=>{
+  saveUndo();stopClock();comps=[];wires=[];selected.clear();
+  setMode(true);loadExam(curIdx);
+});
+
+/* ── MODALS ──────────────────────────────────────────────────────────────── */
+function openModal(id){document.getElementById(id).classList.add('on');}
+function closeModal(id){document.getElementById(id).classList.remove('on');}
+
+document.getElementById('nb-guide').addEventListener('click',()=>openModal('mod-guide'));
+document.getElementById('guide-close').addEventListener('click',()=>closeModal('mod-guide'));
+document.getElementById('mod-guide').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal('mod-guide');});
+
+document.getElementById('nb-ref').addEventListener('click',()=>openModal('mod-ref'));
+document.getElementById('ref-close').addEventListener('click',()=>closeModal('mod-ref'));
+document.getElementById('mod-ref').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal('mod-ref');});
+document.getElementById('nb-keys').addEventListener('click',()=>openModal('mod-keys'));
+document.getElementById('keys-close').addEventListener('click',()=>closeModal('mod-keys'));
+document.getElementById('mod-keys').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal('mod-keys');});
+document.getElementById('nb-io').addEventListener('click',openExport);
+document.getElementById('io-close').addEventListener('click',()=>closeModal('mod-io'));
+document.getElementById('mod-io').addEventListener('click',e=>{if(e.target===e.currentTarget)closeModal('mod-io');});
+
+function openExport(){
+  document.getElementById('io-area').value=JSON.stringify(exportCircuit(),null,2);
+  openModal('mod-io');
+}
+document.getElementById('io-export').addEventListener('click',()=>{
+  const txt=document.getElementById('io-area').value;
+  navigator.clipboard.writeText(txt).then(()=>toast('Copied to clipboard ✓')).catch(()=>toast('Copy failed'));
+});
+document.getElementById('io-import').addEventListener('click',()=>{
+  try{
+    const data=JSON.parse(document.getElementById('io-area').value);
+    saveUndo();importCircuit(data);closeModal('mod-io');toast('Circuit loaded ✓');
+  }catch{toast('❌ Invalid JSON');}
+});
+
+/* ── TEMPLATES ───────────────────────────────────────────────────────────── */
+const TEMPLATES={
+  half_adder:()=>{
+    // Half adder: S = A XOR B, C = A AND B
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const A=new Comp(80,120,'input_node');A._id=_idCtr++;A.state=0;
+    const B=new Comp(80,220,'input_node');B._id=_idCtr++;B.state=0;
+    const XOR=new Comp(220,120,'xor_gate');XOR._id=_idCtr++;
+    const AND=new Comp(220,200,'and_gate');AND._id=_idCtr++;
+    const S=new Comp(380,120,'output_node');S._id=_idCtr++;
+    const C=new Comp(380,200,'output_node');C._id=_idCtr++;
+    comps=[A,B,XOR,AND,S,C];
+    wires=[
+      new Wire(A.outputs[0],XOR.inputs[0]),new Wire(B.outputs[0],XOR.inputs[1]),
+      new Wire(A.outputs[0],AND.inputs[0]),new Wire(B.outputs[0],AND.inputs[1]),
+      new Wire(XOR.outputs[0],S.inputs[0]),new Wire(AND.outputs[0],C.inputs[0]),
+    ];
+    go();fitView();toast('Half Adder loaded ✓');
+  },
+  full_adder:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t,st=0)=>{const c=new Comp(x,y,t);c._id=_idCtr++;c.state=st;comps.push(c);return c;};
+    const A=mk(60,100,'input_node'),B=mk(60,200,'input_node'),Cin=mk(60,300,'input_node');
+    const x1=mk(200,130,'xor_gate'),x2=mk(360,130,'xor_gate');
+    const a1=mk(200,240,'and_gate'),a2=mk(360,240,'and_gate');
+    const or=mk(500,190,'or_gate');
+    const S=mk(500,130,'output_node'),Co=mk(640,190,'output_node');
+    comps=[A,B,Cin,x1,x2,a1,a2,or,S,Co];
+    wires=[
+      new Wire(A.outputs[0],x1.inputs[0]),new Wire(B.outputs[0],x1.inputs[1]),
+      new Wire(x1.outputs[0],x2.inputs[0]),new Wire(Cin.outputs[0],x2.inputs[1]),
+      new Wire(A.outputs[0],a1.inputs[0]),new Wire(B.outputs[0],a1.inputs[1]),
+      new Wire(x1.outputs[0],a2.inputs[0]),new Wire(Cin.outputs[0],a2.inputs[1]),
+      new Wire(a1.outputs[0],or.inputs[0]),new Wire(a2.outputs[0],or.inputs[1]),
+      new Wire(x2.outputs[0],S.inputs[0]),new Wire(or.outputs[0],Co.inputs[0]),
+    ];
+    go();fitView();toast('Full Adder loaded ✓');
+  },
+  sr_latch:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t,st=0)=>{const c=new Comp(x,y,t);c._id=_idCtr++;c.state=st;comps.push(c);return c;};
+    const S=mk(60,120,'input_node'),R=mk(60,240,'input_node');
+    const nor1=mk(220,120,'nor_gate'),nor2=mk(220,240,'nor_gate');
+    const Q=mk(400,120,'output_node'),Qb=mk(400,240,'output_node');
+    comps=[S,R,nor1,nor2,Q,Qb];
+    wires=[
+      new Wire(S.outputs[0],nor1.inputs[0]),new Wire(R.outputs[0],nor2.inputs[1]),
+      new Wire(nor2.outputs[0],nor1.inputs[1]),new Wire(nor1.outputs[0],nor2.inputs[0]),
+      new Wire(nor1.outputs[0],Q.inputs[0]),new Wire(nor2.outputs[0],Qb.inputs[0]),
+    ];
+    go();fitView();toast('SR Latch loaded ✓');
+  },
+  d_latch:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t,st=0)=>{const c=new Comp(x,y,t);c._id=_idCtr++;c.state=st;comps.push(c);return c;};
+    const D=mk(40,120,'input_node'),EN=mk(40,240,'input_node');
+    const not1=mk(180,120,'not_gate');
+    const and1=mk(300,90,'and_gate'),and2=mk(300,190,'and_gate');
+    const nor1=mk(440,120,'nor_gate'),nor2=mk(440,240,'nor_gate');
+    const Q=mk(590,120,'output_node'),Qb=mk(590,240,'output_node');
+    comps=[D,EN,not1,and1,and2,nor1,nor2,Q,Qb];
+    wires=[
+      new Wire(D.outputs[0],not1.inputs[0]),
+      new Wire(D.outputs[0],and1.inputs[0]),new Wire(EN.outputs[0],and1.inputs[1]),
+      new Wire(not1.outputs[0],and2.inputs[0]),new Wire(EN.outputs[0],and2.inputs[1]),
+      new Wire(and1.outputs[0],nor1.inputs[0]),new Wire(nor2.outputs[0],nor1.inputs[1]),
+      new Wire(and2.outputs[0],nor2.inputs[0]),new Wire(nor1.outputs[0],nor2.inputs[1]),
+      new Wire(nor1.outputs[0],Q.inputs[0]),new Wire(nor2.outputs[0],Qb.inputs[0]),
+    ];
+    go();fitView();toast('D Latch loaded ✓');
+  },
+  mux2:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t,st=0)=>{const c=new Comp(x,y,t);c._id=_idCtr++;c.state=st;comps.push(c);return c;};
+    const A=mk(40,80,'input_node'),B=mk(40,180,'input_node'),Sel=mk(40,280,'input_node');
+    const not1=mk(180,280,'not_gate');
+    const and1=mk(320,100,'and_gate'),and2=mk(320,220,'and_gate');
+    const or1=mk(460,160,'or_gate');
+    const Y=mk(580,160,'output_node');
+    comps=[A,B,Sel,not1,and1,and2,or1,Y];
+    wires=[
+      new Wire(Sel.outputs[0],not1.inputs[0]),
+      new Wire(A.outputs[0],and1.inputs[0]),new Wire(not1.outputs[0],and1.inputs[1]),
+      new Wire(B.outputs[0],and2.inputs[0]),new Wire(Sel.outputs[0],and2.inputs[1]),
+      new Wire(and1.outputs[0],or1.inputs[0]),new Wire(and2.outputs[0],or1.inputs[1]),
+      new Wire(or1.outputs[0],Y.inputs[0]),
+    ];
+    go();fitView();toast('2:1 MUX loaded ✓');
+  },
+  xor_nand:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t,st=0)=>{const c=new Comp(x,y,t);c._id=_idCtr++;c.state=st;comps.push(c);return c;};
+    const A=mk(40,120,'input_node'),B=mk(40,240,'input_node');
+    const g1=mk(200,180,'nand_gate'),g2=mk(360,100,'nand_gate'),g3=mk(360,240,'nand_gate'),g4=mk(520,180,'nand_gate');
+    const Y=mk(660,180,'output_node');
+    comps=[A,B,g1,g2,g3,g4,Y];
+    wires=[
+      new Wire(A.outputs[0],g1.inputs[0]),new Wire(B.outputs[0],g1.inputs[1]),
+      new Wire(A.outputs[0],g2.inputs[0]),new Wire(g1.outputs[0],g2.inputs[1]),
+      new Wire(B.outputs[0],g3.inputs[0]),new Wire(g1.outputs[0],g3.inputs[1]),
+      new Wire(g2.outputs[0],g4.inputs[0]),new Wire(g3.outputs[0],g4.inputs[1]),
+      new Wire(g4.outputs[0],Y.inputs[0]),
+    ];
+    go();fitView();toast('XOR from NAND loaded ✓');
+  },
+};
+
+document.querySelectorAll('.tpl-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const fn=TEMPLATES[b.dataset.tpl];if(fn)fn();
+  });
+});
+
+/* ── QUICK-BUILD LIBRARY ─────────────────────────────────────────────────── */
+const QUICK_BUILDS={
+  adder4bit:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t)=>{const c=t.startsWith('ic_')?new ICComp(x,y,t):new Comp(x,y,t);c._id=_idCtr++;comps.push(c);return c;};
+    // Power
+    const vcc=mk(400,20,'vcc_node'), gnd=mk(400,500,'gnd_node');
+    // ICs
+    const ic=mk(350,150,'ic_7483');
+    // Power the IC
+    wires.push(new Wire(vcc.outputs[0], ic._vccNode()), new Wire(gnd.outputs[0], ic._gndNode()));
+    // Inputs (9: A1-A4, B1-B4, Cin)
+    for(let i=0;i<9;i++){
+      const sw=mk(100,60+i*50,'input_node');
+      wires.push(new Wire(sw.outputs[0], ic.inputs[i]));
+    }
+    // Outputs (5: S1-S4, Cout)
+    for(let i=0;i<5;i++){
+      const led=mk(600,100+i*80,'output_node');
+      wires.push(new Wire(ic.outputs[i], led.inputs[0]));
+    }
+    go();fitView();toast('4-Bit Binary Adder Build Complete! ⚡');
+  },
+  alarm:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t)=>{const c=t.startsWith('ic_')?new ICComp(x,y,t):new Comp(x,y,t);c._id=_idCtr++;comps.push(c);return c;};
+    // Door Sensor (Input), Motion Sensor (Input), Master Switch (Input)
+    const door=mk(100,100,'input_node'), motion=mk(100,200,'input_node'), master=mk(100,300,'input_node');
+    const vcc=mk(350,20,'vcc_node'), gnd=mk(350,450,'gnd_node');
+    const chip=mk(300,150,'ic_7408'); // Quad AND
+    wires.push(new Wire(vcc.outputs[0], chip._vccNode()), new Wire(gnd.outputs[0], chip._gndNode()));
+    // Logic: (Door OR Motion) AND Master
+    const or_gate=mk(100,450,'or_gate');
+    wires.push(new Wire(door.outputs[0], or_gate.inputs[0]), new Wire(motion.outputs[0], or_gate.inputs[1]));
+    wires.push(new Wire(or_gate.outputs[0], chip.inputs[0]), new Wire(master.outputs[0], chip.inputs[1]));
+    // Alarm Siren
+    const siren=mk(600,200,'output_node');
+    wires.push(new Wire(chip.outputs[0], siren.inputs[0]));
+    go();fitView();toast('Anti-Theft Alarm System Build Complete! 🚨');
+  },
+  parity:()=>{
+    saveUndo();stopClock();comps=[];wires=[];selected.clear();
+    const mk=(x,y,t)=>{const c=t.startsWith('ic_')?new ICComp(x,y,t):new Comp(x,y,t);c._id=_idCtr++;comps.push(c);return c;};
+    const vcc=mk(400,20,'vcc_node'), gnd=mk(400,450,'gnd_node');
+    const chip=mk(350,150,'ic_7486'); // Quad XOR
+    wires.push(new Wire(vcc.outputs[0], chip._vccNode()), new Wire(gnd.outputs[0], chip._gndNode()));
+    // 4-bit parity: ((A XOR B) XOR C) XOR D
+    const a=mk(100,80,'input_node'), b=mk(100,160,'input_node'), c=mk(100,240,'input_node'), d=mk(100,320,'input_node');
+    wires.push(new Wire(a.outputs[0], chip.inputs[0]), new Wire(b.outputs[0], chip.inputs[1])); // XOR1 (pin 3)
+    wires.push(new Wire(chip.outputs[0], chip.inputs[2]), new Wire(c.outputs[0], chip.inputs[3])); // XOR2 (pin 6)
+    wires.push(new Wire(chip.outputs[1], chip.inputs[4]), new Wire(d.outputs[0], chip.inputs[5])); // XOR3 (pin 8)
+    const led=mk(650,200,'output_node');
+    wires.push(new Wire(chip.outputs[2], led.inputs[0]));
+    go();fitView();toast('Parity Checker Build Complete! ⚖');
+  }
+};
+
+document.querySelectorAll('.qb-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const fn=QUICK_BUILDS[b.dataset.qb];if(fn)fn();
+  });
+});
+
+/* ── EXAM PROBLEMS ───────────────────────────────────────────────────────── */
+const PROBS=[
+  {title:'Basic AND Gate',desc:'Wire 2 inputs through an AND gate to an output. Output HIGH only when BOTH inputs are HIGH.',diff:'Beginner',
+   hint:'Drag AND gate. Connect: Input A → AND in1, Input B → AND in2, AND out → Output LED.',tt:[0,0,0,1],single:false},
+  {title:'OR Gate Circuit',desc:'Output HIGH when at least ONE input is HIGH.',diff:'Beginner',
+   hint:'Drag OR gate, connect both inputs, then OR out → Output LED.',tt:[0,1,1,1],single:false},
+  {title:'NOT Gate Inverter',desc:'Connect 1 Input through a NOT gate. Output must be the inverse of the input.',diff:'Beginner',
+   hint:'1 Input → NOT in. NOT out → Output LED.',tt:[1,0],single:true},
+  {title:'XOR Gate',desc:'Output HIGH only when the two inputs are DIFFERENT.',diff:'Intermediate',
+   hint:'Use XOR gate. Connect 2 inputs to it, XOR out → Output LED.',tt:[0,1,1,0],single:false},
+  {title:'NAND as NOT',desc:'Using ONE NAND gate only, build an inverter. Wire both NAND inputs to the same Input Switch.',diff:'Intermediate',
+   hint:'NAND(A,A) = NOT A. Wire Input A to BOTH inputs of NAND. NAND out → Output.',tt:[1,0],single:true},
+  {title:'NOR as NOT',desc:'Using ONE NOR gate, build an inverter for a single input.',diff:'Intermediate',
+   hint:'NOR(A,0) = NOT A. Connect Input A to one NOR input only. NOR out → Output.',tt:[1,0],single:true},
+  {title:'XNOR Gate',desc:'Build a circuit whose output is HIGH when both inputs are EQUAL.',diff:'Intermediate',
+   hint:'Use an XNOR gate directly.',tt:[1,0,0,1],single:false},
+  {title:'Half Adder (Sum)',desc:'Build the SUM output of a half adder using any gates. Output HIGH when inputs differ (XOR behavior).',diff:'Advanced',
+   hint:'Sum = A XOR B.',tt:[0,1,1,0],single:false},
+  {title:'XOR from NAND Only',desc:'Build XOR functionality using ONLY NAND gates. No XOR gate allowed!',diff:'Advanced',
+   hint:'4 NAND gates: G1=NAND(A,B), G2=NAND(A,G1), G3=NAND(B,G1), G4=NAND(G2,G3). Out=G4.',tt:[0,1,1,0],single:false},
+];
+
+function buildEnav(){
+  const el=document.getElementById('enav');el.innerHTML='';
+  PROBS.forEach((p,i)=>{
+    const b=document.createElement('button');b.className='enb'+(i===curIdx?' cur':'')+(solved.has(i)?' sol':'');
+    b.textContent=(solved.has(i)?'✓':'')+'Q'+(i+1);b.title=p.title;
+    b.addEventListener('click',()=>{curIdx=i;comps=[];wires=[];selected.clear();clearEFb();loadExam(i);});
+    el.appendChild(b);
+  });
+}
+function buildPdots(){
+  const el=document.getElementById('pdots');el.innerHTML='';
+  PROBS.forEach((_,i)=>{
+    const d=document.createElement('div');d.className='pdot'+(solved.has(i)?' sol':'');
+    d.title=PROBS[i].title;d.addEventListener('click',()=>{curIdx=i;comps=[];wires=[];selected.clear();clearEFb();loadExam(i);});
+    el.appendChild(d);
+  });
+}
+function clearEFb(){
+  document.getElementById('efb').textContent='';
+  document.getElementById('hbox').classList.remove('on');
+  document.getElementById('sbar-wrap').style.display='none';
+}
+function loadExam(idx){
+  curIdx=idx;curProblem=PROBS[idx];
+  buildEnav();buildPdots();
+  document.getElementById('etitle').textContent=curProblem.title;
+  document.getElementById('edesc').textContent=curProblem.desc;
+  const de=document.getElementById('ediff');
+  de.textContent=curProblem.diff;
+  de.className='dbadge d-'+curProblem.diff.toLowerCase().replace('intermediate','int');
+  clearEFb();
+  const tbl=document.getElementById('ett');
+  tbl.innerHTML=curProblem.single
+    ?'<thead><tr><th>A</th><th>Out</th></tr></thead><tbody></tbody>'
+    :'<thead><tr><th>A</th><th>B</th><th>Out</th></tr></thead><tbody></tbody>';
+  const tb=tbl.querySelector('tbody');
+  (curProblem.single?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]]).forEach((pat,i)=>{
+    const out=curProblem.tt[i];
+    const tr=document.createElement('tr');
+    tr.innerHTML=curProblem.single
+      ?`<td>${pat[0]}</td><td class="${out?'tv1':'tv0'}">${out}</td>`
+      :`<td>${pat[0]}</td><td>${pat[1]}</td><td class="${out?'tv1':'tv0'}">${out}</td>`;
+    tb.appendChild(tr);
+  });
+  document.getElementById('ett-wrap').style.display='block';
+}
+document.getElementById('btn-hint').addEventListener('click',()=>{
+  const b=document.getElementById('hbox');
+  if(curProblem)b.textContent=curProblem.hint;
+  b.classList.toggle('on');
+});
+document.getElementById('btn-submit').addEventListener('click',()=>{
+  if(!curProblem)return;
+  const ins=comps.filter(c=>c.type==='input_node').sort((a,b)=>a.y-b.y);
+  const outs=comps.filter(c=>c.type==='output_node');
+  const fbEl=document.getElementById('efb');
+  const req=curProblem.single?1:2;
+  if(ins.length<req||outs.length!==1){
+    fbEl.className='fb err';
+    fbEl.textContent=`⚠ Need ${req===1?'1':'2+'} Input Switch(es) & 1 Output LED.`;return;
+  }
+  const savedStates=ins.map(c=>c.state);
+  let recorded;
+  if(curProblem.single){
+    recorded=[0,1].map(a=>{ins[0].state=a;simSilent();return outs[0].state;});
+  }else{
+    recorded=[[0,0],[0,1],[1,0],[1,1]].map(([a,b])=>{
+      ins[0].state=a;ins[1].state=b;simSilent();return outs[0].state;
+    });
+  }
+  ins.forEach((c,i)=>{c.state=savedStates[i];});simSilent();
+  const total=curProblem.tt.length;
+  const correct=recorded.filter((v,i)=>v===curProblem.tt[i]).length;
+  const score=Math.round(correct/total*100);
+  const passed=score===100;
+  fbEl.className='fb '+(passed?'ok':'err');
+  fbEl.textContent=passed?'🎉 Perfect! Circuit verified!':`❌ ${correct}/${total} rows correct (${score}%)`;
+  document.getElementById('sbar-wrap').style.display='block';
+  document.getElementById('sbar-pct').textContent=score+'%';
+  setTimeout(()=>{
+    const f=document.getElementById('sbar-fill');
+    f.style.width=score+'%';f.style.background=passed?'var(--acc)':'var(--danger)';
+  },40);
+  if(passed){
+    solved.add(curIdx);buildEnav();buildPdots();confetti();
+    if(curIdx<PROBS.length-1){
+      setTimeout(()=>{curIdx++;comps=[];wires=[];selected.clear();clearEFb();loadExam(curIdx);toast('Next challenge →');},1900);
+    }else toast('🏆 All challenges complete!',3500);
+  }
+});
+
+/* ── CONFETTI ────────────────────────────────────────────────────────────── */
+function confetti(){
+  const cols=['#00e5ff','#7c4dff','#ff3366','#ffaa00','#00ff88'];
+  for(let i=0;i<50;i++){
+    const el=document.createElement('div');el.className='cpc';
+    el.style.left=Math.random()*100+'vw';el.style.top='-12px';
+    el.style.background=cols[i%cols.length];
+    el.style.animationDelay=Math.random()*0.7+'s';
+    el.style.animationDuration=(Math.random()*0.9+1.1)+'s';
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),2900);
+  }
+}
+
+/* ── OSC CANVAS SIZE ─────────────────────────────────────────────────────── */
+function sizeOsc(){
+  const c=document.getElementById('osc-canvas');
+  const r=c.parentElement.getBoundingClientRect();
+  c.width=r.width-16;c.height=70;
+}
+new ResizeObserver(sizeOsc).observe(document.getElementById('osc-canvas').parentElement);
+sizeOsc();
+
+/* ═══ EASY LEARNING FEATURES LOGIC ═════════════════════════════════════════ */
+
+// 1. Academy Panel & Library Search
+const academyPanel = document.getElementById('academy-panel');
+const academySearch = document.getElementById('academy-search');
+const icLibraryList = document.getElementById('ic-library-list');
+
+function toggleAcademy(show) {
+  academyPanel.classList.toggle('on', show);
+}
+
+function buildICLibrary(filter = '') {
+  icLibraryList.innerHTML = '';
+  const query = filter.toLowerCase();
+  let count = 0;
+  
+  // Basic ICs from IC_DEFS
+  Object.keys(IC_DEFS).forEach(key => {
+    const def = IC_DEFS[key];
+    if (def.label.toLowerCase().includes(query) || def.desc.toLowerCase().includes(query)) {
+      count++;
+      const card = document.createElement('div');
+      card.className = 'ic-ref-card';
+      card.innerHTML = `
+        <div class="ic-ref-hdr">
+          <span class="ic-ref-name">${def.label}</span>
+          <span class="ic-ref-pins">${def.pins} Pins</span>
+        </div>
+        <div class="ic-ref-desc">${def.desc}</div>
+      `;
+      card.addEventListener('click', () => {
+        const wx = (cv.width/2 - camX)/camZ;
+        const wy = (cv.height/2 - camY)/camZ;
+        addComp(key, wx-60, wy-40);
+        toast(`${def.label} added to canvas`);
+      });
+      icLibraryList.appendChild(card);
+    }
+  });
+
+  // Theory items
+  const THEORY = [
+    { title: 'De Morgan\'s Law', desc: 'NOT(A AND B) = NOT A OR NOT B. Crucial for NAND logic.' },
+    { title: 'Propagation Delay', desc: 'The time taken for a signal to travel through a gate (simulated as instant here).' },
+    { title: 'Floating State', msg: 'An input with no voltage, causing unpredictable logic behavior.' }
+  ];
+  THEORY.forEach(t => {
+    if (t.title.toLowerCase().includes(query) || t.desc.toLowerCase().includes(query)) {
+      count++;
+      const card = document.createElement('div');
+      card.className = 'ic-ref-card';
+      card.style.borderLeft = '3px solid var(--gold)';
+      card.innerHTML = `
+        <div class="ic-ref-hdr"><span class="ic-ref-name">${t.title}</span><span class="pill pill-s" style="font-size:0.5rem">THEORY</span></div>
+        <div class="ic-ref-desc">${t.desc}</div>
+      `;
+      icLibraryList.appendChild(card);
+    }
+  });
+
+  if (count === 0) {
+    icLibraryList.innerHTML = `<div style="text-align:center; padding:2rem; color:var(--muted); font-size:0.8rem;">
+      <div style="font-size:1.5rem; margin-bottom:0.5rem;">🔎</div>
+      No results for "${filter}"<br>Try searching "7400" or "AND"
+    </div>`;
+  }
+}
+
+document.getElementById('help-fab').addEventListener('click', () => toggleAcademy(true));
+document.getElementById('academy-close').addEventListener('click', () => toggleAcademy(false));
+academySearch.addEventListener('input', (e) => buildICLibrary(e.target.value));
+
+// 2. Validation Engine (Circuit Audit)
+function circuitAudit() {
+  const reports = [];
+  let errors = 0;
+  
+  // Check for floating inputs
+  comps.forEach(c => {
+    c.inputs.forEach(n => {
+      const connected = wires.some(w => w.to === n);
+      if (!connected && !n.isPwr) {
+        reports.push({ type: 'warn', msg: `Floating Input: <b>${c.label}</b> pin <b>${n.pinLabel || n.idx+1}</b> is not connected.` });
+        errors++;
+      }
+    });
+  });
+
+  // Check IC Power
+  comps.forEach(c => {
+    if (c instanceof ICComp && !c.powered) {
+      reports.push({ type: 'warn', msg: `Power Error: <b>${c.label}</b> is missing VCC or GND connections.` });
+      errors++;
+    }
+  });
+
+  // Check for Logic Loops
+  function hasLoop(comp, visited = new Set(), stack = new Set()) {
+    if (stack.has(comp)) return true;
+    if (visited.has(comp)) return false;
+    visited.add(comp);
+    stack.add(comp);
+    
+    const neighbors = new Set();
+    comp.outputs.forEach(out => {
+      wires.filter(w => w.from === out).forEach(w => neighbors.add(w.to.parent));
+    });
+    
+    for (let neighbor of neighbors) {
+      if (hasLoop(neighbor, visited, stack)) return true;
+    }
+    stack.delete(comp);
+    return false;
+  }
+  
+  let loopFound = false;
+  const visited = new Set();
+  comps.forEach(c => {
+    if (!visited.has(c)) {
+      if (hasLoop(c, visited, new Set())) loopFound = true;
+    }
+  });
+  if (loopFound) reports.push({ type: 'warn', msg: `Loop Detected: Circuit contains a feedback loop which may cause instability.` });
+
+  // Display results
+  if (reports.length === 0) {
+    if (comps.length === 0) toast("Canvas is empty. Add some gates first!", 2000);
+    else toast("✅ Circuit is logically sound!", 3000);
+  } else {
+    const modalBody = document.createElement('div');
+    modalBody.className = 'audit-res warn';
+    reports.forEach(r => {
+      const item = document.createElement('div');
+      item.className = 'audit-item';
+      item.innerHTML = `<span>⚠️</span> <span>${r.msg}</span>`;
+      modalBody.appendChild(item);
+    });
+    
+    const m = document.createElement('div');
+    m.className = 'modal-bg on';
+    m.innerHTML = `
+      <div class="mbox" style="border-top: 4px solid var(--warn);">
+        <h2 style="color:var(--warn)">🔍 Circuit Audit Report</h2>
+        <div style="font-size:0.85rem; color:var(--muted); margin-bottom:1rem;">Found ${reports.length} potential issue(s):</div>
+        ${modalBody.outerHTML}
+        <button class="mcl" onclick="this.closest('.modal-bg').remove()">Acknowledged</button>
+      </div>
+    `;
+    document.body.appendChild(m);
+  }
+}
+document.getElementById('cb-audit').addEventListener('click', circuitAudit);
+
+// 3. Interactive Tooltips
+const tooltip = document.getElementById('q-tooltip');
+const tooltipTitle = document.getElementById('q-tooltip-title');
+const tooltipMsg = document.getElementById('q-tooltip-msg');
+
+const HELP_CONTENT = {
+  'cb-audit': { title: 'Circuit Auditor', msg: 'Analyzes your circuit for floating inputs, missing power, and logical errors.' },
+  'cb-clk': { title: 'Clock Toggle', msg: 'Starts or stops all auto-pulsing clock sources on the canvas.' },
+  'osc-canvas': { title: 'Oscilloscope', msg: 'Visualizes the live voltage signal (0 or 1) of your first Output LED over time.' },
+  'tt-live': { title: 'Live Truth Table', msg: 'Automatically calculates the logic behavior of your circuit based on current inputs.' },
+  'bexpr': { title: 'Boolean Expression', msg: 'Deduces the mathematical logic function (AND, OR, etc.) of your design.' },
+  'cb-layout': { title: 'Auto-Layout', msg: 'Organizes messy components into a neat grid for better readability.' },
+  'cb-fit': { title: 'Fit to View', msg: 'Resets the camera to center and show all components on screen.' }
+};
+
+window.addEventListener('mousemove', (e) => {
+  const r = cv.getBoundingClientRect();
+  const wx = (e.clientX - r.left - camX) / camZ;
+  const wy = (e.clientY - r.top - camY) / camZ;
+  
+  const hNode = nodeAt(wx, wy);
+  const target = e.target.closest('[id], [data-help], .cb, .nb, .draggable, .ic-draggable');
+  
+  if (hNode) {
+    tooltipTitle.textContent = hNode.pinLabel || (hNode.type === 'in' ? 'Input Node' : 'Output Node');
+    let msg = hNode.type === 'in' ? 'Accepts signals from other components.' : 'Sends signals to connected components.';
+    if (hNode.isPwr) msg = hNode.isPwr === 'vcc' ? 'Connect to +5V (Logic 1).' : 'Connect to 0V (Ground).';
+    if (hNode.parent instanceof ICComp) {
+      msg = `Pin ${hNode.pinNum}: ${msg}`;
+    }
+    tooltipMsg.textContent = msg;
+    tooltip.style.left = (e.clientX + 15) + 'px';
+    tooltip.style.top = (e.clientY + 15) + 'px';
+    tooltip.classList.add('on');
+    return;
+  }
+
+  if (!target) {
+    tooltip.classList.remove('on');
+    return;
+  }
+
+  const help = HELP_CONTENT[target.id];
+  if (help) {
+    tooltipTitle.textContent = help.title;
+    tooltipMsg.textContent = help.msg;
+  } else if (target.classList.contains('draggable') || target.classList.contains('ic-draggable')) {
+     tooltipTitle.textContent = 'Component Resource';
+     tooltipMsg.textContent = 'Drag this onto the canvas or tap to add it instantly to your workspace.';
+  } else {
+    tooltip.classList.remove('on');
+    return;
+  }
+  
+  tooltip.style.left = (e.clientX + 15) + 'px';
+  tooltip.style.top = (e.clientY + 15) + 'px';
+  tooltip.classList.add('on');
+});
+
+// 4. Guided Tutorials
+let tutStep = 0;
+const TUTORIAL_STEPS = [
+  {
+    target: 'nb-sand',
+    msg: "Welcome to Quantum Logic Pro! Let's start in <b>Sandbox Mode</b> to build a NAND gate circuit.",
+    btn: "Let's Go!"
+  },
+  {
+    target: '[data-type="nand_gate"]',
+    msg: "First, drag a <b>NAND Gate</b> from the 'Advanced Gates' section onto the canvas.",
+    btn: "Placed it!"
+  },
+  {
+    target: '[data-type="input_node"]',
+    msg: "Excellent. Now add two <b>Input Switches</b> to provide signals A and B.",
+    btn: "Done!"
+  },
+  {
+    target: '[data-type="output_node"]',
+    msg: "Add an <b>Output LED</b> so we can see the result of the logic operation.",
+    btn: "Added!"
+  },
+  {
+    target: 'cv',
+    msg: "Connect the inputs to the NAND pins, and the NAND output to the LED. <b>NAND is HIGH</b> unless both inputs are 1!",
+    btn: "Wired up!"
+  },
+  {
+    target: 'cb-audit',
+    msg: "Finally, click <b>Audit</b> to verify your circuit is logically sound. You've completed the lab!",
+    btn: "Finish Tutorial"
+  }
+];
+
+function updateTutorial() {
+  const step = TUTORIAL_STEPS[tutStep];
+  const overlay = document.getElementById('tut-overlay');
+  const box = document.getElementById('tut-box');
+  const msg = document.getElementById('tut-msg');
+  const lbl = document.getElementById('tut-step-lbl');
+  const next = document.getElementById('tut-next');
+
+  overlay.classList.add('on');
+  lbl.textContent = `Step ${tutStep + 1} of ${TUTORIAL_STEPS.length}`;
+  msg.innerHTML = step.msg;
+  next.textContent = step.btn;
+
+  document.querySelectorAll('.highlight-target').forEach(el => el.classList.remove('highlight-target'));
+
+  let targetEl = null;
+  if (step.target === 'cv') {
+    targetEl = document.getElementById('cv');
+  } else if (step.target.startsWith('[')) {
+    targetEl = document.querySelector(step.target);
+  } else {
+    targetEl = document.getElementById(step.target);
+  }
+
+  if (targetEl) {
+    targetEl.classList.add('highlight-target');
+    if (typeof targetEl.scrollIntoView === 'function') {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center', inline: 'center' });
+    }
+    
+    setTimeout(() => {
+      const rect = targetEl.getBoundingClientRect();
+      const boxH = box.offsetHeight || 120;
+      const spaceBelow = window.innerHeight - rect.bottom;
+      
+      if (spaceBelow < boxH + 40) {
+        // Place above
+        box.style.top = (rect.top - boxH - 20) + 'px';
+        box.classList.add('above'); // CSS for arrow position
+      } else {
+        box.style.top = (rect.bottom + 20) + 'px';
+        box.classList.remove('above');
+      }
+      box.style.left = Math.min(window.innerWidth - 320, Math.max(20, rect.left)) + 'px';
+    }, 100);
+  } else {
+    box.style.top = '50%';
+    box.style.left = '50%';
+    box.style.transform = 'translate(-50%, -50%)';
+  }
+}
+
+document.getElementById('tut-next').addEventListener('click', () => {
+  tutStep++;
+  if (tutStep >= TUTORIAL_STEPS.length) {
+    endTutorial();
+  } else {
+    updateTutorial();
+  }
+});
+
+document.getElementById('tut-skip').addEventListener('click', endTutorial);
+
+function endTutorial() {
+  document.getElementById('tut-overlay').classList.remove('on');
+  document.querySelectorAll('.highlight-target').forEach(el => el.classList.remove('highlight-target'));
+  tutStep = 0;
+  toast("Tutorial completed! You're ready to explore.", 3000);
+}
+
+const nav = document.querySelector('.hdr-nav');
+const tutBtn = document.createElement('button');
+tutBtn.className = 'nb';
+tutBtn.id = 'nb-tut';
+tutBtn.textContent = '🎓 Tutorial';
+tutBtn.style.color = 'var(--gold)';
+tutBtn.style.borderColor = 'rgba(255, 215, 0, 0.3)';
+tutBtn.addEventListener('click', () => {
+  tutStep = 0;
+  updateTutorial();
+});
+nav.insertBefore(tutBtn, nav.firstChild);
+
+// Final Init
+comps.forEach(c => { if (!c._id) c._id = _idCtr++; });
+buildPdots();
+buildICLibrary();
+document.getElementById('cb-grid').classList.add('active-btn');
+go();
+
+setTimeout(() => {
+  toast("Welcome back, Sameer! Need help? Click the '?' button.", 4000);
+}, 1000);
+</script>
+
+</body>
+</html>
